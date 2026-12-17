@@ -1,0 +1,2784 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Noel Study Hub 🎄 – Ôn tập Trắc nghiệm & Tiếng Anh</title>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- KaTeX for LaTeX Math Rendering -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+<!-- Mammoth.js for client-side .docx text extraction -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+
+<style>
+/* =========================================================
+   NOEL STUDY HUB — CHRISTMAS WINTER COZY DESIGN TOKENS
+   ========================================================= */
+:root {
+  --bg: #faf6f0;
+  --bg-grad: radial-gradient(circle at top center, #fffdf9 0%, #f3ece0 100%);
+  --card: #ffffff;
+  --card-hover: #fffbf4;
+  --ink: #17241e;
+  --mute: #57685e;
+  --line: #e5ddd0;
+  --line-strong: #d3c5b0;
+  --pine: #14633e;
+  --pine-light: #198754;
+  --pine-soft: #e6f5ed;
+  --red: #d63649;
+  --red-soft: #fdecee;
+  --gold: #c98a12;
+  --gold-bright: #f4c55c;
+  --gold-soft: #fef6e0;
+  --blue: #0284c7;
+  --blue-soft: #e0f2fe;
+  --purple: #7c3aed;
+  --purple-soft: #f3e8ff;
+  --on-acc: #ffffff;
+  --code-bg: #11211b;
+  --code-ink: #e8f5ee;
+  --code-kw: #f4c55c;
+  --code-str: #6ee7b7;
+  --shadow: 0 4px 16px rgba(12, 26, 22, 0.06);
+  --shadow-lg: 0 12px 32px rgba(12, 26, 22, 0.12);
+  --nav-bg: rgba(250, 246, 240, 0.92);
+  box-sizing: border-box;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0c1a16;
+  --bg-grad: radial-gradient(circle at top center, #132922 0%, #091411 100%);
+  --card: #132620;
+  --card-hover: #19322a;
+  --ink: #f4f1ea;
+  --mute: #9cb5a8;
+  --line: #213e34;
+  --line-strong: #2f5749;
+  --pine: #34d399;
+  --pine-light: #10b981;
+  --pine-soft: rgba(52, 211, 153, 0.14);
+  --red: #f05a6b;
+  --red-soft: rgba(214, 54, 73, 0.16);
+  --gold: #f4c55c;
+  --gold-bright: #fde08d;
+  --gold-soft: rgba(244, 197, 92, 0.15);
+  --blue: #38bdf8;
+  --blue-soft: rgba(56, 189, 248, 0.15);
+  --purple: #c084fc;
+  --purple-soft: rgba(192, 132, 252, 0.15);
+  --on-acc: #081712;
+  --code-bg: #08130f;
+  --code-ink: #e6f4ec;
+  --code-kw: #f4c55c;
+  --code-str: #34d399;
+  --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+  --nav-bg: rgba(12, 26, 22, 0.92);
+}
+
+*, *::before, *::after { box-sizing: inherit; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  background-image: var(--bg-grad);
+  background-attachment: fixed;
+  color: var(--ink);
+  font: 15.5px/1.6 "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+  transition: background-color .25s ease, color .25s ease;
+}
+
+#snow-canvas, #confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+#confetti-canvas { z-index: 95; }
+
+/* Twinkling Fairy Lights */
+.fairy-lights {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 20px;
+  z-index: 50;
+  pointer-events: none;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  overflow: hidden;
+  padding: 0 4px;
+}
+.fairy-wire {
+  position: absolute;
+  top: -8px; left: -10px; right: -10px;
+  height: 14px;
+  border-bottom: 1.5px solid rgba(140, 165, 152, 0.38);
+  border-radius: 50%;
+}
+.bulb {
+  position: relative;
+  width: 7px; height: 10px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  margin-top: 4px;
+  animation: twinkle 2.4s infinite ease-in-out alternate;
+}
+.bulb::before {
+  content: "";
+  position: absolute;
+  top: -3px; left: 1.5px;
+  width: 4px; height: 3px;
+  background: #4b5563;
+  border-radius: 1px;
+}
+.bulb.c1 { background: #d63649; box-shadow: 0 0 8px #d63649; animation-delay: 0s; }
+.bulb.c2 { background: #f4c55c; box-shadow: 0 0 8px #f4c55c; animation-delay: .6s; }
+.bulb.c3 { background: #34d399; box-shadow: 0 0 8px #34d399; animation-delay: 1.2s; }
+.bulb.c4 { background: #fef08a; box-shadow: 0 0 8px #fef08a; animation-delay: 1.8s; }
+@keyframes twinkle {
+  0% { opacity: 0.4; transform: scale(0.9); }
+  100% { opacity: 1; transform: scale(1.1); }
+}
+
+/* Sticky Top Navigation (Safe left clearance for mobile Preview close button) */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--nav-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  padding: 16px 14px 10px 58px; /* 58px left padding avoids mobile preview X button */
+}
+@media (min-width: 680px) {
+  .navbar { padding: 16px 20px 10px 20px; }
+}
+.nav-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.brand svg { width: 24px; height: 24px; flex-shrink: 0; }
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 10px;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .12s, border-color .15s, background .15s;
+}
+.icon-btn:hover { border-color: var(--gold); background: var(--card-hover); }
+.icon-btn:active { transform: scale(0.96); }
+.icon-btn.active { border-color: var(--pine); background: var(--pine-soft); color: var(--pine); }
+.icon-btn .lbl { display: none; }
+@media (min-width: 600px) { .icon-btn .lbl { display: inline; } }
+
+/* Main Tab Bar (Visible when logged in) */
+.main-tabs-bar {
+  position: sticky;
+  top: 63px;
+  z-index: 38;
+  background: var(--nav-bg);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  padding: 8px 12px;
+}
+.main-tabs-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.main-tabs-inner::-webkit-scrollbar { display: none; }
+.mtab {
+  flex: 1;
+  min-width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 12px;
+  border-radius: 11px;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  color: var(--mute);
+  font-weight: 700;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all .15s;
+}
+.mtab:hover { border-color: var(--gold); color: var(--ink); }
+.mtab.active {
+  background: var(--pine-soft);
+  border-color: var(--pine);
+  color: var(--pine);
+  box-shadow: 0 2px 10px rgba(52, 211, 153, 0.15);
+}
+
+/* Main Content Container */
+.wrap {
+  position: relative;
+  z-index: 2;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 18px 14px 120px;
+}
+
+button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2.5px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   LOGIN SCREEN
+   ========================================================= */
+.auth-card {
+  max-width: 440px;
+  margin: 24px auto 0;
+  background: var(--card);
+  border: 1.5px solid var(--gold);
+  border-radius: 22px;
+  padding: 28px 22px;
+  box-shadow: var(--shadow-lg);
+}
+.auth-head { text-align: center; margin-bottom: 20px; }
+.auth-ico { font-size: 3.2rem; line-height: 1; margin-bottom: 10px; }
+.auth-head h1 { margin: 0 0 6px; font-size: 1.4rem; font-weight: 800; }
+.auth-head p { margin: 0; color: var(--mute); font-size: 0.9rem; }
+
+.field-lbl {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--mute);
+  margin-bottom: 6px;
+}
+.input-wrap { position: relative; margin-bottom: 14px; }
+.input-field, .textarea-field, .select-field {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.95rem;
+}
+.textarea-field { min-height: 92px; resize: vertical; }
+.pw-eye {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: 0;
+  font-size: 1.1rem;
+  padding: 6px 8px;
+  color: var(--mute);
+}
+.err-box {
+  background: var(--red-soft);
+  border: 1px solid var(--red);
+  color: var(--red);
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+/* =========================================================
+   COMMON COMPONENTS: HERO, CARDS, BUTTONS, TAGS
+   ========================================================= */
+.hero {
+  background: linear-gradient(135deg, #144933 0%, #0e3324 55%, #1d2633 100%);
+  color: #f8fafc;
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 18px;
+  border: 1.5px solid rgba(244, 197, 92, 0.35);
+  box-shadow: var(--shadow-lg);
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+  background: rgba(244, 197, 92, 0.18); color: #fde68a;
+  padding: 4px 10px; border-radius: 999px; margin-bottom: 8px;
+}
+.hero h1 { margin: 0 0 6px; font-size: 1.38rem; line-height: 1.25; font-weight: 800; }
+.hero p { margin: 0; font-size: 0.88rem; color: #d1fae5; opacity: 0.92; }
+.hero-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.stat-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 5px 11px; border-radius: 10px;
+  font-size: 0.82rem; font-weight: 600; color: #fff;
+}
+.stat-chip strong { color: #fde68a; }
+
+.section-bar {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 10px; margin: 16px 0 12px; flex-wrap: wrap;
+}
+.section-bar h2 { margin: 0; font-size: 1.05rem; font-weight: 800; }
+
+.panel {
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+.panel-title {
+  font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+  color: var(--mute); margin: 0 0 10px;
+}
+
+.grid-2 { display: grid; gap: 12px; }
+@media (min-width: 600px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+
+.card-item {
+  display: flex; flex-direction: column; justify-content: space-between;
+  background: var(--card); border: 1.5px solid var(--line);
+  border-radius: 16px; padding: 16px;
+  box-shadow: var(--shadow);
+  transition: transform .15s, border-color .15s, background .15s;
+  cursor: pointer;
+}
+.card-item:hover { transform: translateY(-2px); border-color: var(--gold); background: var(--card-hover); }
+.card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+.card-badge {
+  font-size: 0.72rem; font-weight: 800; text-transform: uppercase;
+  padding: 3px 9px; border-radius: 999px;
+  background: var(--gold-soft); color: var(--gold);
+}
+.card-ico {
+  width: 40px; height: 40px; border-radius: 12px;
+  background: var(--pine-soft); display: grid; place-items: center; font-size: 1.3rem; flex-shrink: 0;
+}
+.card-title { font-weight: 800; font-size: 1rem; line-height: 1.35; margin: 4px 0; }
+.card-meta { font-size: 0.82rem; color: var(--mute); }
+.card-foot {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line);
+  font-size: 0.82rem; gap: 8px;
+}
+
+.btn-pri, .btn-sec, .btn-red, .btn-gold {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; border-radius: 13px; padding: 13px 16px;
+  font-size: 0.94rem; font-weight: 700; transition: transform .12s, opacity .15s;
+}
+.btn-pri {
+  background: linear-gradient(135deg, #14633e, #198754); color: #fff; border: 0;
+  box-shadow: 0 4px 14px rgba(20, 99, 62, 0.3);
+}
+:root[data-theme="dark"] .btn-pri {
+  background: linear-gradient(135deg, #10b981, #059669); color: #04150e;
+}
+.btn-gold {
+  background: linear-gradient(135deg, #d97706, #f4c55c); color: #1c1304; border: 0;
+  box-shadow: 0 4px 14px rgba(244, 197, 92, 0.25);
+}
+.btn-red { background: linear-gradient(135deg, #b91c1c, #d63649); color: #fff; border: 0; }
+.btn-sec { background: var(--card); border: 1.5px solid var(--line); color: var(--ink); }
+.btn-pri:active, .btn-gold:active, .btn-red:active, .btn-sec:active { transform: scale(0.98); }
+.btn-pri:disabled, .btn-gold:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.mini-btn {
+  padding: 5px 9px; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+  background: var(--bg); border: 1px solid var(--line); color: var(--mute);
+}
+.mini-btn:hover { border-color: var(--gold); color: var(--ink); }
+.mini-btn.danger:hover { border-color: var(--red); color: var(--red); }
+
+.ghost-btn {
+  background: var(--card); border: 1.5px solid var(--line);
+  color: var(--mute); padding: 6px 12px; border-radius: 10px;
+  font-size: 0.84rem; font-weight: 600;
+}
+.ghost-btn:hover { border-color: var(--gold); color: var(--ink); }
+
+.tag { font-size: 0.74rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; display: inline-block; }
+.tag-bai { background: var(--bg); border: 1px solid var(--line); color: var(--mute); }
+.tag-nb { background: var(--pine-soft); color: var(--pine); }
+.tag-th { background: var(--blue-soft); color: var(--blue); }
+.tag-vd { background: var(--gold-soft); color: var(--gold); }
+.tag-vdc { background: var(--red-soft); color: var(--red); }
+.tag-xp { background: var(--gold-soft); color: var(--gold); border: 1px solid var(--gold); }
+
+/* =========================================================
+   QUIZ RUNNER STYLES
+   ========================================================= */
+.toggles { display: grid; gap: 10px; margin-bottom: 14px; }
+@media (min-width: 540px) { .toggles { grid-template-columns: 1fr 1fr; } }
+.sw {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 0.88rem; font-weight: 500; cursor: pointer;
+  padding: 8px 10px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line);
+}
+.sw input { width: 18px; height: 18px; accent-color: var(--pine-light); cursor: pointer; }
+
+.pills { display: flex; flex-wrap: wrap; gap: 7px; }
+.pill {
+  padding: 7px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+  background: var(--bg); border: 1.5px solid var(--line); color: var(--mute);
+}
+.pill.active { background: var(--pine); border-color: var(--pine); color: var(--on-acc); }
+
+.deck-list { display: grid; gap: 10px; margin-bottom: 16px; }
+.deck-card {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  width: 100%; text-align: left;
+  background: var(--card); border: 1.5px solid var(--line);
+  border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow);
+  transition: transform .15s, border-color .15s;
+}
+.deck-card:hover:not(:disabled) { transform: translateY(-1px); border-color: var(--gold); }
+.deck-card:disabled { opacity: 0.45; cursor: not-allowed; }
+.deck-card.all-deck { border-color: var(--gold); background: linear-gradient(135deg, var(--card) 0%, var(--gold-soft) 100%); }
+.deck-count {
+  flex-shrink: 0; font-size: 0.8rem; font-weight: 700;
+  padding: 5px 10px; border-radius: 999px;
+  background: var(--bg); border: 1px solid var(--line); color: var(--pine);
+}
+
+.prog-wrap { position: relative; height: 10px; border-radius: 999px; background: var(--line); margin: 10px 0 18px; }
+.prog-fill {
+  height: 100%; border-radius: 999px;
+  background: repeating-linear-gradient(-45deg, #d63649, #d63649 8px, #f4c55c 8px, #f4c55c 14px, #198754 14px, #198754 22px);
+  transition: width .3s ease; position: relative;
+}
+.prog-star { position: absolute; right: -10px; top: 50%; transform: translateY(-50%); font-size: 1rem; }
+
+.q-text { font-size: 1.04rem; font-weight: 600; line-height: 1.6; }
+.txt-block { display: block; white-space: pre-wrap; overflow-wrap: anywhere; }
+.sql-block {
+  display: block; white-space: pre; overflow-x: auto;
+  font: 500 0.83rem/1.55 "JetBrains Mono", ui-monospace, monospace;
+  background: var(--code-bg); color: var(--code-ink);
+  border: 1px solid var(--line-strong); border-left: 3.5px solid var(--gold);
+  border-radius: 10px; padding: 10px 12px; margin: 8px 0 4px;
+}
+.sql-kw { color: var(--code-kw); font-weight: 600; }
+.sql-str { color: var(--code-str); }
+
+.opts { display: grid; gap: 10px; }
+.opt {
+  display: flex; align-items: flex-start; gap: 12px;
+  width: 100%; text-align: left;
+  background: var(--card); border: 1.5px solid var(--line);
+  border-radius: 14px; padding: 13px 14px; min-height: 52px; box-shadow: var(--shadow);
+  transition: transform .12s, border-color .15s, background .15s, opacity .2s;
+}
+.opt:hover:not(:disabled) { border-color: var(--gold); background: var(--card-hover); }
+.opt-k {
+  flex: none; width: 28px; height: 28px; border-radius: 8px;
+  border: 1.5px solid var(--line-strong); background: var(--bg);
+  display: grid; place-items: center; font: 700 0.84rem "JetBrains Mono", monospace;
+}
+.opt-x { flex: 1; min-width: 0; padding-top: 2px; font-size: 0.94rem; }
+.opt.ok { border-color: var(--pine); background: var(--pine-soft); }
+.opt.ok .opt-k { background: var(--pine); border-color: var(--pine); color: var(--on-acc); }
+.opt.no { border-color: var(--red); background: var(--red-soft); }
+.opt.no .opt-k { background: var(--red); border-color: var(--red); color: #fff; }
+.opt.dim { opacity: 0.48; }
+
+.explain {
+  border-radius: 14px; padding: 14px 16px; margin-top: 14px;
+  font-size: 0.92rem; border: 1.5px solid transparent; animation: fadeUp .2s ease;
+}
+.explain.ok { background: var(--pine-soft); border-color: var(--pine); }
+.explain.no { background: var(--red-soft); border-color: var(--red); }
+.explain strong { display: block; margin-bottom: 4px; }
+.explain.ok strong { color: var(--pine); }
+.explain.no strong { color: var(--red); }
+
+.next-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 35;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  background: var(--nav-bg); backdrop-filter: blur(12px);
+  border-top: 1px solid var(--line);
+}
+.next-bar-inner { max-width: 832px; margin: 0 auto; }
+
+/* =========================================================
+   ENGLISH STUDIO: 4-STEP ROADMAP, 3D FLASHCARD, MATCHING
+   ========================================================= */
+.step-card {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: var(--card); border: 1.5px solid var(--line);
+  border-radius: 16px; padding: 16px; margin-bottom: 12px;
+  box-shadow: var(--shadow); cursor: pointer; transition: transform .15s, border-color .15s;
+}
+.step-card:hover { transform: translateY(-2px); border-color: var(--gold); }
+.step-left { display: flex; align-items: center; gap: 12px; }
+.step-num {
+  width: 44px; height: 44px; border-radius: 13px;
+  background: var(--pine-soft); color: var(--pine);
+  display: grid; place-items: center; font-size: 1.35rem; flex-shrink: 0;
+}
+
+/* 3D Flashcard */
+.fc-scene {
+  perspective: 1000px;
+  width: 100%;
+  max-width: 520px;
+  height: 280px;
+  margin: 12px auto 18px;
+  cursor: pointer;
+}
+.fc-card {
+  width: 100%; height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(.4,.2,.2,1);
+}
+.fc-card.flipped { transform: rotateY(180deg); }
+.fc-face {
+  position: absolute; inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: var(--card);
+  border: 2px solid var(--gold);
+  border-radius: 22px;
+  padding: 24px 20px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+}
+.fc-back { transform: rotateY(180deg); border-color: var(--pine); }
+.fc-word { font-size: 1.85rem; font-weight: 800; color: var(--gold); margin-bottom: 6px; }
+.fc-ipa { font-family: "JetBrains Mono", monospace; font-size: 0.95rem; color: var(--mute); margin-bottom: 12px; }
+.fc-meaning { font-size: 1.35rem; font-weight: 800; color: var(--pine); margin-bottom: 10px; }
+.fc-ex { font-size: 0.92rem; color: var(--mute); font-style: italic; }
+
+/* Matching Game */
+.match-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.match-col { display: flex; flex-direction: column; gap: 10px; }
+.match-tile {
+  padding: 13px 12px;
+  min-height: 58px;
+  border-radius: 13px;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-align: center;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow);
+  transition: all .15s;
+}
+.match-tile.sel { border-color: var(--gold); background: var(--gold-soft); transform: scale(1.02); }
+.match-tile.matched { border-color: var(--pine); background: var(--pine-soft); color: var(--pine); opacity: 0.65; pointer-events: none; }
+.match-tile.wrong { border-color: var(--red); background: var(--red-soft); color: var(--red); animation: shake .35s; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+/* =========================================================
+   LEADERBOARD PODIUM & ROWS
+   ========================================================= */
+.podium {
+  display: grid;
+  grid-template-columns: 1fr 1.12fr 1fr;
+  align-items: end;
+  gap: 8px;
+  margin: 18px 0 20px;
+}
+.pod-col {
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  padding: 14px 8px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.pod-1 { border-color: var(--gold); background: linear-gradient(180deg, var(--gold-soft), var(--card)); padding-top: 22px; }
+.pod-2 { border-color: #94a3b8; }
+.pod-3 { border-color: #d97706; }
+.pod-medal { font-size: 1.8rem; line-height: 1; margin-bottom: 6px; }
+.pod-name { font-weight: 800; font-size: 0.88rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pod-xp { font-weight: 800; font-size: 1.02rem; color: var(--gold); margin-top: 4px; }
+
+.lb-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: var(--card); border: 1.5px solid var(--line);
+  border-radius: 14px; padding: 12px 14px; margin-bottom: 8px;
+}
+.lb-row.me { border-color: var(--pine); background: var(--pine-soft); }
+.lb-rank {
+  width: 32px; height: 32px; border-radius: 10px;
+  background: var(--bg); border: 1px solid var(--line);
+  display: grid; place-items: center; font-weight: 800; font-size: 0.88rem; flex-shrink: 0;
+}
+.lb-info { flex: 1; min-width: 0; }
+.lb-name { font-weight: 700; font-size: 0.94rem; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.lb-sub { font-size: 0.76rem; color: var(--mute); margin-top: 2px; }
+.lb-xp { font-weight: 800; font-size: 1rem; color: var(--gold); white-space: nowrap; }
+
+/* =========================================================
+   UPLOAD, MODALS, TOAST, SPINNER
+   ========================================================= */
+.dropzone {
+  border: 2px dashed var(--gold); border-radius: 16px;
+  padding: 24px 16px; text-align: center;
+  background: var(--gold-soft); cursor: pointer; margin-bottom: 14px;
+}
+.spinner {
+  width: 20px; height: 20px;
+  border: 3px solid rgba(244, 197, 92, 0.3); border-top-color: var(--gold);
+  border-radius: 50%; animation: spin .8s linear infinite; display: inline-block;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 80;
+  background: rgba(4, 14, 10, 0.74); backdrop-filter: blur(6px);
+  display: none; align-items: flex-end; justify-content: center;
+}
+@media (min-width: 640px) { .modal-backdrop { align-items: center; padding: 20px; } }
+.modal-backdrop.open { display: flex; }
+.modal {
+  width: 100%; max-width: 680px; max-height: 88vh;
+  background: var(--bg); border: 1.5px solid var(--gold);
+  border-radius: 20px 20px 0 0; display: flex; flex-direction: column;
+  overflow: hidden; box-shadow: var(--shadow-lg); animation: fadeUp .2s ease;
+}
+@media (min-width: 640px) { .modal { border-radius: 20px; } }
+.modal-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 18px; background: var(--card); border-bottom: 1px solid var(--line);
+}
+.modal-head h2 { margin: 0; font-size: 1.02rem; font-weight: 800; }
+.modal-body { padding: 16px; overflow-y: auto; display: grid; gap: 12px; }
+
+.cs-card {
+  background: var(--card); border: 1.5px solid var(--line);
+  border-radius: 14px; padding: 14px 16px;
+}
+.cs-card h3 { margin: 0 0 8px; font-size: 0.94rem; color: var(--pine); }
+.cs-card ul { margin: 0; padding-left: 18px; font-size: 0.88rem; }
+.cs-card li { margin-bottom: 4px; }
+.cs-card code {
+  font-family: "JetBrains Mono", monospace; font-size: 0.79rem;
+  background: var(--bg); border: 1px solid var(--line);
+  padding: 1px 5px; border-radius: 5px; color: var(--gold);
+}
+
+.toast {
+  position: fixed; bottom: 24px; left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  z-index: 100; background: var(--card); border: 1.5px solid var(--gold);
+  color: var(--ink); padding: 10px 18px; border-radius: 999px;
+  font-size: 0.88rem; font-weight: 700; box-shadow: var(--shadow-lg);
+  opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s;
+  max-width: 92vw; text-align: center;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<canvas id="snow-canvas"></canvas>
+<canvas id="confetti-canvas"></canvas>
+
+<!-- Twinkling Christmas Lights -->
+<div class="fairy-lights" aria-hidden="true">
+  <div class="fairy-wire"></div>
+  <div class="bulb c1"></div><div class="bulb c2"></div><div class="bulb c3"></div><div class="bulb c4"></div>
+  <div class="bulb c1"></div><div class="bulb c2"></div><div class="bulb c3"></div><div class="bulb c4"></div>
+  <div class="bulb c1"></div><div class="bulb c2"></div><div class="bulb c3"></div><div class="bulb c4"></div>
+  <div class="bulb c1"></div><div class="bulb c2"></div><div class="bulb c3"></div><div class="bulb c4"></div>
+</div>
+
+<!-- Top Navigation Bar -->
+<header class="navbar">
+  <div class="nav-inner">
+    <button class="brand" id="brand-home" title="Noel Study Hub">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M16 3L17.4 6.1L20.8 6.5L18.2 8.7L18.9 12L16 10.3L13.1 12L13.8 8.7L11.2 6.5L14.6 6.1L16 3Z" fill="#f4c55c"/>
+        <path d="M16 8L8.5 17H12.5L7 24H14V29H18V24H25L19.5 17H23.5L16 8Z" fill="#198754"/>
+        <circle cx="14" cy="15.5" r="1.4" fill="#d63649"/>
+        <circle cx="18.5" cy="20" r="1.4" fill="#f4c55c"/>
+        <circle cx="12.5" cy="21.5" r="1.4" fill="#d63649"/>
+      </svg>
+      <span>Noel Study Hub 🎄</span>
+    </button>
+    <div class="nav-actions" id="nav-actions"></div>
+  </div>
+</header>
+
+<!-- Main Tabs Bar (Hidden on Login Screen) -->
+<nav class="main-tabs-bar" id="main-tabs-bar" style="display:none">
+  <div class="main-tabs-inner" id="main-tabs-inner"></div>
+</nav>
+
+<!-- Main App Container -->
+<main class="wrap" id="app"></main>
+
+<!-- Toast Notification -->
+<div class="toast" id="toast"></div>
+
+<!-- Cheat Sheet Modal (Tin học 11) -->
+<div class="modal-backdrop" id="cheat-modal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>📖 Sổ tay ôn nhanh Tin học 11 (5 bài)</h2>
+      <button class="icon-btn" id="close-cheat">✕ Đóng</button>
+    </div>
+    <div class="modal-body">
+      <div class="cs-card">
+        <h3>🎄 Bài 10: Lưu trữ dữ liệu &amp; Khai thác thông tin</h3>
+        <ul>
+          <li><b>Cập nhật dữ liệu:</b> Thêm, Xóa, Chỉnh sửa.</li>
+          <li><b>Truy xuất dữ liệu:</b> Tìm kiếm, Sắp xếp, Lọc dữ liệu.</li>
+          <li><b>Khai thác thông tin:</b> Phân tích, Thống kê, Tính toán.</li>
+          <li><b>Mã vạch (trái → phải):</b> Mã quốc gia → Mã doanh nghiệp → Mã mặt hàng → Số kiểm tra.</li>
+          <li><b>Thu thập tự động:</b> Giảm công sức, cung cấp dữ liệu lớn, nâng cao hiệu quả ra quyết định (VD: cột bơm xăng nối máy tính trạm).</li>
+        </ul>
+      </div>
+      <div class="cs-card">
+        <h3>⭐ Bài 11: Cơ sở dữ liệu &amp; 6 thuộc tính cơ bản</h3>
+        <ul>
+          <li><b>Tính cấu trúc:</b> Lưu trữ theo cấu trúc xác định (dạng bảng).</li>
+          <li><b>Tính không dư thừa:</b> Không trùng lặp (không lưu cột tính sẵn như Điểm TB).</li>
+          <li><b>Tính độc lập dữ liệu:</b> Đổi cách lưu trữ không phải sửa phần mềm ứng dụng.</li>
+          <li><b>Tính toàn vẹn:</b> Thỏa mãn ràng buộc cụ thể (VD: điểm ∈ [0; 10]).</li>
+          <li><b>Tính nhất quán:</b> Đúng đắn sau cập nhật (VD: chuyển tiền trừ bên gửi &amp; cộng bên nhận).</li>
+          <li><b>Tính bảo mật &amp; an toàn:</b> Ngăn truy xuất trái phép, chống sao chép không hợp lệ.</li>
+        </ul>
+      </div>
+      <div class="cs-card">
+        <h3>🎁 Bài 12: Hệ QTCSDL &amp; Hệ CSDL</h3>
+        <ul>
+          <li><b>3 thành phần Hệ CSDL:</b> CSDL + Hệ QTCSDL + Phần mềm ứng dụng CSDL.</li>
+          <li><b>4 nhóm chức năng Hệ QTCSDL:</b> Định nghĩa dữ liệu; Cập nhật &amp; truy xuất; Bảo mật &amp; an toàn (phân quyền, giao dịch, backup); Giao diện lập trình ứng dụng.</li>
+          <li><b>Tập trung (MS Access):</b> 1 máy. <i>Ưu:</i> dễ bảo trì, dễ nhất quán &amp; an ninh. <i>Nhược:</i> diện rộng cần mạng ổn định &amp; nhanh.</li>
+          <li><b>Phân tán:</b> Nhiều máy qua mạng. <i>Ưu:</i> sẵn sàng cao, dễ mở rộng, tin cậy cao. <i>Nhược:</i> phức tạp, chi phí cao, dễ ảnh hưởng nhất quán.</li>
+        </ul>
+      </div>
+      <div class="cs-card">
+        <h3>❄️ Bài 14: Ngôn ngữ truy vấn SQL</h3>
+        <ul>
+          <li><b>3 thành phần:</b> <code>DDL</code> (định nghĩa), <code>DML</code> (thao tác), <code>DCL</code> (kiểm soát quyền). Kết thúc bằng <code>;</code>.</li>
+          <li><b>Kiểu dữ liệu:</b> <code>CHAR(n)</code> cố định (thêm khoảng trắng bên phải); <code>VARCHAR(n)</code> thay đổi ≤ n; <code>INT</code>; <code>REAL</code>; <code>BOOLEAN</code> (1/0); <code>DATE</code> ('YYYY-MM-DD'); <code>TIME</code> ('HH:MM:SS').</li>
+          <li><b>DDL:</b> <code>CREATE DATABASE</code> | <code>CREATE TABLE</code> | <code>ALTER TABLE ... ADD PRIMARY KEY</code> | <code>ADD FOREIGN KEY ... REFERENCES</code>.</li>
+          <li><b>DML:</b> <code>SELECT * FROM</code> | <code>INNER/LEFT JOIN ... ON</code> | <code>WHERE</code> | <code>ORDER BY</code> | <code>INSERT INTO</code> | <code>UPDATE ... SET</code> | <code>DELETE FROM</code>.</li>
+          <li><b>DCL:</b> <code>GRANT ... ON CSDL.bảng/* TO user;</code> | <code>REVOKE ... ON CSDL.bảng FROM user;</code></li>
+        </ul>
+      </div>
+      <div class="cs-card">
+        <h3>🔔 Bài 15: Bảo mật &amp; An toàn Hệ CSDL</h3>
+        <ul>
+          <li><b>4 nhóm quyền:</b> <code>GUEST</code> (chỉ xem) → <code>MODERATOR</code> (thêm mới) → <code>MASTER_MOD</code> (sửa/xóa dữ liệu, không sửa cấu trúc) → <code>ADMIN</code> (toàn quyền).</li>
+          <li><b>Sự cố nguồn điện:</b> Thiếu công suất → xây hệ thống đủ công suất | Quá tải đột biến → kiểm tra thường xuyên | Ngừng đột ngột → bộ lưu điện (UPS).</li>
+          <li><b>Sự cố thiết bị lưu trữ:</b> Quá tuổi thọ → quản lí thời gian &amp; thay trước khi hỏng | Lí do khác → sao lưu định kì (backup) &amp; phục hồi.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Custom Confirm Dialog Modal (No browser alert/confirm) -->
+<div class="modal-backdrop" id="dialog-modal" role="dialog" aria-modal="true">
+  <div class="modal" style="max-width:440px">
+    <div class="modal-head">
+      <h2 id="dialog-title">Xác nhận</h2>
+      <button class="icon-btn" id="dialog-close">✕</button>
+    </div>
+    <div class="modal-body" id="dialog-body"></div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+import { getFirestore, doc, setDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+/* =========================================================
+   FIREBASE SETUP (ANONYMOUS BACKGROUND AUTH — NO GOOGLE LOGIN)
+   ========================================================= */
+const ADMIN_USER = "trankhoi463";
+const ADMIN_PASS = "KhoiHwe210";
+const appId = typeof __app_id !== "undefined" ? __app_id : "noel-study-hub-11";
+const firebaseConfig = typeof __firebase_config !== "undefined" ? JSON.parse(__firebase_config) : null;
+
+let fbApp = null, auth = null, db = null, fbUser = null;
+let firebaseReady = false;
+
+// Strict Firestore Paths (RULE 1)
+const accountsCol = () => collection(db, "artifacts", appId, "public", "data", "accounts");
+const accountDoc = (u) => doc(db, "artifacts", appId, "public", "data", "accounts", u);
+const quizNotesCol = () => collection(db, "artifacts", appId, "public", "data", "quizNotes");
+const quizNoteDoc = (id) => doc(db, "artifacts", appId, "public", "data", "quizNotes", id);
+const vocabDecksCol = () => collection(db, "artifacts", appId, "public", "data", "vocabDecks");
+const vocabDeckDoc = (id) => doc(db, "artifacts", appId, "public", "data", "vocabDecks", id);
+const monthlyXpCol = () => collection(db, "artifacts", appId, "public", "data", "monthlyXp");
+const monthlyXpDoc = (id) => doc(db, "artifacts", appId, "public", "data", "monthlyXp", id);
+
+/* =========================================================
+   DEFAULT DATA: NOTE 1 (70 CÂU TIN HỌC 11) & SAMPLE VOCAB DECK
+   ========================================================= */
+const DEFAULT_NOTE_1 = {
+  id: "default-tin-hoc-11",
+  title: "Tin học 11: Cơ sở dữ liệu & SQL",
+  icon: "💻",
+  createdAt: 1700000000000,
+  chapters: {
+    "10": "Bài 10: Lưu trữ dữ liệu & Khai thác thông tin",
+    "11": "Bài 11: Cơ sở dữ liệu & Các thuộc tính cơ bản",
+    "12": "Bài 12: Hệ QTCSDL & Hệ CSDL (Tập trung / Phân tán)",
+    "14": "Bài 14: Ngôn ngữ truy vấn SQL (DDL, DML, DCL)",
+    "15": "Bài 15: Bảo mật & An toàn Hệ CSDL"
+  },
+  questions: [
+    {"n": 1, "b": "10", "l": "Nhận biết", "q": "Nhóm thao tác nào sau đây thuộc công việc \"Cập nhật dữ liệu\"?", "o": ["Sao lưu, phục hồi, mã hóa dữ liệu.", "Phân tích, thống kê, tính toán dữ liệu.", "Thêm, xóa, chỉnh sửa dữ liệu.", "Tìm kiếm, sắp xếp, lọc dữ liệu."], "a": 2, "e": "Cập nhật dữ liệu bao gồm 3 thao tác cơ bản: Thêm, Xóa và Chỉnh sửa dữ liệu."},
+    {"n": 2, "b": "10", "l": "Nhận biết", "q": "Các thao tác tìm kiếm, sắp xếp, lọc dữ liệu thuộc nhóm công việc nào sau đây?", "o": ["Bảo mật dữ liệu.", "Cập nhật dữ liệu.", "Truy xuất dữ liệu.", "Thu thập dữ liệu tự động."], "a": 2, "e": "Truy xuất dữ liệu bao gồm các thao tác: tìm kiếm, sắp xếp và lọc dữ liệu."},
+    {"n": 3, "b": "10", "l": "Nhận biết", "q": "Hoạt động phân tích, thống kê, tính toán từ dữ liệu đã lưu trữ được gọi là gì?", "o": ["Khai thác thông tin.", "Lưu trữ vật lí.", "Cập nhật dữ liệu.", "Định nghĩa dữ liệu."], "a": 0, "e": "Khai thác thông tin gồm các hoạt động phân tích, thống kê và tính toán dựa trên dữ liệu đã thu thập, lưu trữ."},
+    {"n": 4, "b": "10", "l": "Nhận biết", "q": "Trong cấu trúc mã vạch sản phẩm (ví dụ: 8935217400157), nhóm chữ số ở đầu mã vạch dùng để biểu thị thông tin gì?", "o": ["Số kiểm tra.", "Mã mặt hàng.", "Mã doanh nghiệp.", "Mã quốc gia."], "a": 3, "e": "Cấu trúc mã vạch theo thứ tự từ trái sang phải gồm: Mã quốc gia (3 số đầu) – Mã doanh nghiệp – Mã mặt hàng – Số kiểm tra (chữ số cuối)."},
+    {"n": 5, "b": "10", "l": "Nhận biết", "q": "Thứ tự ĐÚNG của 4 thành phần trong một mã vạch sản phẩm tính từ trái sang phải là gì?", "o": ["Mã quốc gia → Mã doanh nghiệp → Mã mặt hàng → Số kiểm tra.", "Số kiểm tra → Mã quốc gia → Mã doanh nghiệp → Mã mặt hàng.", "Mã doanh nghiệp → Mã quốc gia → Mã mặt hàng → Số kiểm tra.", "Mã quốc gia → Mã mặt hàng → Mã doanh nghiệp → Số kiểm tra."], "a": 0, "e": "Theo hình cấu trúc mã vạch trong bài học (893 5217 40015 7), thứ tự từ trái sang phải là: Mã quốc gia → Mã doanh nghiệp → Mã mặt hàng → Số kiểm tra."},
+    {"n": 6, "b": "10", "l": "Nhận biết", "q": "Trong các công việc sau đây, đâu KHÔNG phải là ví dụ về công việc quản lí có nhu cầu lưu trữ dữ liệu?", "o": ["Quản lí chỗ ngồi trên các chuyến bay, tàu xe tại phòng bán vé.", "Quản lí hồ sơ bệnh án tại bệnh viện.", "Quản lí học sinh và kết quả học tập trong nhà trường.", "Nghe nhạc trực tuyến để giải trí cá nhân."], "a": 3, "e": "Nghe nhạc giải trí cá nhân không phải là bài toán quản lí tổ chức. Các phương án còn lại đều là các công việc quản lí thực tế cần lưu trữ dữ liệu."},
+    {"n": 7, "b": "10", "l": "Thông hiểu", "q": "Lợi ích nổi bật của việc thu thập dữ liệu tự động là gì?", "o": ["Loại bỏ hoàn toàn nhu cầu sử dụng máy tính trong doanh nghiệp.", "Đảm bảo dữ liệu không bao giờ bị mất khi xảy ra sự cố nguồn điện.", "Tự động phân quyền truy cập cho tất cả người dùng trong tổ chức.", "Giảm bớt công sức thu thập và cung cấp khối lượng dữ liệu lớn giúp nâng cao hiệu quả ra quyết định."], "a": 3, "e": "Thu thập dữ liệu tự động không chỉ giảm bớt công sức thu thập mà còn cung cấp khối lượng dữ liệu lớn, giúp nâng cao hiệu quả của việc ra các quyết định cần thiết."},
+    {"n": 8, "b": "10", "l": "Thông hiểu", "q": "Giáo viên chủ nhiệm lọc ra danh sách các học sinh có điểm môn Tin học từ 8.0 trở lên và sắp xếp theo thứ tự giảm dần. Đây là ví dụ của nhóm công việc nào?", "o": ["Truy xuất dữ liệu.", "Cập nhật dữ liệu.", "Thu thập dữ liệu tự động.", "Tạo lập cấu trúc dữ liệu."], "a": 0, "e": "Các thao tác lọc dữ liệu theo điều kiện và sắp xếp dữ liệu thuộc nhóm công việc Truy xuất dữ liệu."},
+    {"n": 9, "b": "10", "l": "Thông hiểu", "q": "Nhân viên kế toán tính tổng doanh thu quý IV và lập biểu đồ tỷ lệ doanh thu theo từng nhóm mặt hàng để báo cáo giám đốc. Hoạt động này thể hiện rõ nhất vai trò của việc nào?", "o": ["Sao lưu dữ liệu.", "Thu thập dữ liệu thủ công.", "Cập nhật dữ liệu.", "Khai thác thông tin."], "a": 3, "e": "Tính toán tổng hợp, thống kê và phân tích tỷ lệ là các hoạt động đặc trưng của việc khai thác thông tin phục vụ ra quyết định."},
+    {"n": 10, "b": "10", "l": "Thông hiểu", "q": "Trong một tổ chức/doanh nghiệp, hoạt động \"quản lí thu chi, tài sản, nợ, lãi suất và các khoản đầu tư\" thuộc bài toán quản lí nào?", "o": ["Quản lí điểm học tập.", "Quản lí tài chính.", "Quản lí nhân sự.", "Quản lí sản xuất."], "a": 1, "e": "Quản lí tài chính quản lí thu chi, tài sản, nợ, lãi suất và các khoản đầu tư."},
+    {"n": 11, "b": "10", "l": "Vận dụng", "q": "Tại các trạm bán xăng hiện đại, việc thu thập dữ liệu về lượng xăng bán ra và doanh thu được thực hiện tự động bằng cách nào?", "o": ["Khách hàng tự quét mã QR và nhập số lít xăng đã mua lên trang web của trạm.", "Nhân viên ghi chép thủ công từng lần bơm ra sổ rồi cuối ngày nhập vào máy tính.", "Chụp ảnh đồng hồ cột bơm vào cuối mỗi ca làm việc để kế toán tự cộng lại.", "Các máy tính ở các cột bơm ghi nhận lượng xăng và kết nối trực tiếp vào máy tính của trạm để khai thác tự động."], "a": 3, "e": "Lượng xăng bán ra được ghi nhận bởi các máy tính ở các cột bơm kết nối trực tiếp với máy tính của trạm."},
+    {"n": 12, "b": "10", "l": "Vận dụng", "q": "Để phục vụ bài toán quản lí hàng hóa nhập kho của một siêu thị, tập dữ liệu nào sau đây là cần thiết nhất cần thu thập?", "o": ["Họ tên phụ huynh, nghề nghiệp, địa chỉ thường trú.", "Số ghế ngồi, giờ khởi hành và điểm đến của chuyến bay.", "Tên mặt hàng, đơn vị tính, số lượng nhập và đơn giá nhập.", "Hồ sơ bệnh án, kết quả xét nghiệm và đơn thuốc."], "a": 2, "e": "Bài toán quản lí hàng hóa nhập về cần: tên mặt hàng, đơn vị tính, số lượng và đơn giá nhập."},
+    {"n": 13, "b": "11", "l": "Nhận biết", "q": "Khái niệm nào sau đây định nghĩa đúng nhất về Cơ sở dữ liệu (CSDL)?", "o": ["Một phần mềm chuyên dùng để soạn thảo văn bản và lập bảng tính.", "Một tập hợp các máy tính được kết nối với nhau qua mạng Internet.", "Tất cả các tệp tin, hình ảnh, video lưu rải rác trong ổ đĩa máy tính cá nhân.", "Một tập hợp các dữ liệu có liên quan với nhau, được lưu trữ một cách có tổ chức trên hệ thống máy tính."], "a": 3, "e": "CSDL là một tập hợp các dữ liệu có liên quan với nhau, được lưu trữ một cách có tổ chức trên hệ thống máy tính."},
+    {"n": 14, "b": "11", "l": "Nhận biết", "q": "Thuộc tính \"Tính cấu trúc\" của CSDL có nghĩa là gì?", "o": ["Dữ liệu chỉ được lưu trên một máy tính duy nhất.", "Dữ liệu phải được mã hóa hoàn toàn trước khi lưu trữ.", "Dữ liệu không bao giờ được phép thay đổi sau khi đã nhập.", "Dữ liệu được lưu trữ theo một cấu trúc xác định (ví dụ dạng bảng)."], "a": 3, "e": "Tính cấu trúc thể hiện ở việc dữ liệu trong CSDL được lưu trữ theo một cấu trúc xác định, phổ biến nhất là dạng bảng."},
+    {"n": 15, "b": "11", "l": "Nhận biết", "q": "Thuộc tính nào của CSDL yêu cầu \"dữ liệu phải thỏa mãn những ràng buộc cụ thể\"?", "o": ["Tính độc lập dữ liệu.", "Tính không dư thừa.", "Tính toàn vẹn.", "Tính cấu trúc."], "a": 2, "e": "Tính toàn vẹn yêu cầu dữ liệu lưu trữ trong CSDL phải thỏa mãn những ràng buộc cụ thể."},
+    {"n": 16, "b": "11", "l": "Nhận biết", "q": "Thuộc tính \"Tính bảo mật và an toàn\" của CSDL đảm bảo yêu cầu nào sau đây?", "o": ["Ngăn chặn các truy xuất trái phép và chống việc sao chép dữ liệu không hợp lệ.", "Phần mềm ứng dụng không cần sửa đổi khi thay đổi cách lưu trữ dữ liệu.", "Dữ liệu luôn được sắp xếp theo thứ tự bảng chữ cái.", "Dữ liệu hai bảng không bị trùng lặp thông tin với nhau."], "a": 0, "e": "Tính bảo mật và an toàn ngăn chặn truy xuất trái phép và chống sao chép dữ liệu không hợp lệ."},
+    {"n": 17, "b": "11", "l": "Nhận biết", "q": "Trong lĩnh vực y tế và chăm sóc sức khỏe, CSDL y tế thường dùng để lưu trữ những thông tin nào?", "o": ["Danh sách bản nhạc, ca sĩ và nhạc sĩ sáng tác.", "Thông tin bệnh nhân, kết quả xét nghiệm, lịch sử bệnh tật và thông tin về thuốc.", "Đơn giá nhập hàng, số lượng tồn kho của siêu thị.", "Điểm trung bình môn học và lịch trực nhật của học sinh."], "a": 1, "e": "CSDL y tế lưu trữ thông tin bệnh nhân, kết quả xét nghiệm, lịch sử bệnh tật và thông tin về thuốc."},
+    {"n": 18, "b": "11", "l": "Thông hiểu", "q": "Giáo viên bộ môn có sổ điểm môn học riêng, đồng thời gửi bản sao bảng điểm cho giáo viên chủ nhiệm tổng hợp thủ công. Nếu điểm của học sinh bị sửa ở sổ điểm môn Toán là 9 nhưng ở bảng điểm lớp vẫn ghi 8, điều này minh họa cho lỗi nào?", "o": ["Lỗi vi phạm tính cấu trúc của dữ liệu.", "Lỗi mất an toàn do hư hỏng thiết bị lưu trữ.", "Lỗi thiếu phần mềm bảng tính hỗ trợ.", "Lỗi dữ liệu không nhất quán (do trùng lặp/dư thừa dữ liệu)."], "a": 3, "e": "Khi cùng một dữ liệu bị lưu trùng lặp ở nhiều nơi khác nhau, việc sửa không đồng bộ dẫn đến lỗi dữ liệu không nhất quán."},
+    {"n": 19, "b": "11", "l": "Thông hiểu", "q": "Việc lưu trữ dữ liệu phục vụ bài toán quản lí có phải chỉ đơn thuần là chuyển các ghi chép trên giấy thành tệp văn bản trên máy tính không?", "o": ["Không, vì mọi dữ liệu quản lí đều bắt buộc phải lưu song song trên giấy.", "Đúng, vì tệp văn bản trên máy tính có sẵn mọi tính năng bảo mật và truy vấn.", "Đúng, vì chỉ cần gõ lại lên máy tính là đã tạo thành CSDL hoàn chỉnh.", "Không, vì lưu trữ dữ liệu phải được tổ chức khoa học để hạn chế dư thừa, tránh không nhất quán và phục vụ hiệu quả công tác khai thác dữ liệu."], "a": 3, "e": "Lưu trữ dữ liệu quản lí cần tổ chức khoa học nhằm hạn chế dư thừa, đảm bảo nhất quán và phục vụ tốt cho việc khai thác."},
+    {"n": 20, "b": "11", "l": "Thông hiểu", "q": "Trong hệ thống ngân hàng, khi thực hiện giao dịch chuyển tiền, CSDL phải đảm bảo không xảy ra tình trạng tiền đã bị trừ ở tài khoản người gửi nhưng chưa được cộng vào tài khoản người nhận. Ví dụ này minh họa cho thuộc tính nào của CSDL?", "o": ["Tính không dư thừa.", "Tính nhất quán.", "Tính độc lập dữ liệu.", "Tính cấu trúc."], "a": 1, "e": "Tính nhất quán đảm bảo dữ liệu luôn đúng đắn sau các thao tác cập nhật dữ liệu."},
+    {"n": 21, "b": "11", "l": "Thông hiểu", "q": "Quy định \"Điểm đánh giá học tập của học sinh phải là số nguyên (hay số thập phân) không âm và nhỏ hơn hoặc bằng 10\" thể hiện thuộc tính nào của CSDL?", "o": ["Tính bảo mật và an toàn.", "Tính không dư thừa.", "Tính toàn vẹn.", "Tính độc lập dữ liệu."], "a": 2, "e": "Điểm đánh giá phải nằm trong đoạn $[0; 10]$ là một ràng buộc cụ thể về giá trị dữ liệu (Tính toàn vẹn)."},
+    {"n": 22, "b": "11", "l": "Vận dụng", "q": "Khi tổ chức lưu trữ bảng điểm môn học trên máy tính theo nguyên tắc thiết kế CSDL, có nên lưu trữ cố định cột \"Điểm trung bình môn\" hay không? Vì sao?", "o": ["Có, vì lưu thêm càng nhiều cột thì dữ liệu càng đầy đủ.", "Có, để người dùng không cần phải biết công thức tính.", "Không, vì điểm trung bình là kết quả tính toán theo công thức từ các cột điểm thành phần đã có; lưu sẵn sẽ gây dư thừa dữ liệu.", "Không, vì CSDL không hỗ trợ lưu trữ số thập phân."], "a": 2, "e": "Không cần lưu cột điểm trung bình vì đây là kết quả tính toán theo công thức từ dữ liệu đã có (đảm bảo tính không dư thừa)."},
+    {"n": 23, "b": "11", "l": "Vận dụng", "q": "Khi thay đổi cách thức tổ chức hoặc thiết bị lưu trữ dữ liệu hàng hóa mà các mô-đun của phần mềm quản lí bán hàng không cần phải cập nhật lại, hệ thống đó đã đảm bảo thuộc tính nào?", "o": ["Tính nhất quán.", "Tính bảo mật và an toàn.", "Tính độc lập dữ liệu.", "Tính toàn vẹn."], "a": 2, "e": "Tính độc lập dữ liệu nghĩa là phần mềm ứng dụng không cần cập nhật khi thay đổi cách thức tổ chức hoặc lưu trữ dữ liệu."},
+    {"n": 24, "b": "11", "l": "Vận dụng", "q": "Để xây dựng CSDL quản lí mượn – trả sách cho một thư viện, nhóm dữ liệu nào sau đây là phù hợp và đầy đủ nhất?", "o": ["Mã sách, Tên sách, Tên tác giả, Nhà xuất bản, Năm xuất bản, Người mượn sách, Ngày mượn, Ngày hẹn trả, Ngày trả.", "Biển số xe, Số lít xăng bơm, Đơn giá xăng, Doanh thu trong ca.", "Họ tên phụ huynh, Nghề nghiệp phụ huynh, Điểm trung bình học kì I.", "Tên ca sĩ, Tên nhạc sĩ, Mã bản thu âm, Thời lượng bài hát."], "a": 0, "e": "Các dữ liệu quản lí thư viện gồm: Mã sách, Tên sách, Tên tác giả, NXB, Năm XB, Người mượn, Ngày mượn, Ngày hẹn trả, Ngày trả."},
+    {"n": 25, "b": "12", "l": "Nhận biết", "q": "Hệ cơ sở dữ liệu (Hệ CSDL) bao gồm 3 thành phần nào sau đây?", "o": ["Phần cứng máy chủ, hệ điều hành và bộ lưu điện.", "Bảng dữ liệu, khóa chính và khóa ngoài.", "CSDL, Hệ QTCSDL và các phần mềm ứng dụng CSDL.", "Máy tính, mạng Internet và người dùng cuối."], "a": 2, "e": "Một Hệ CSDL gồm 3 thành phần: CSDL, Hệ QTCSDL và các phần mềm ứng dụng CSDL."},
+    {"n": 26, "b": "12", "l": "Nhận biết", "q": "Nhóm phần mềm nào sau đây đều là các Hệ quản trị cơ sở dữ liệu (Hệ QTCSDL) phổ biến hiện nay?", "o": ["Windows 11, Linux, macOS.", "Oracle, MySQL, SQL Server, PostgreSQL.", "Microsoft Word, PowerPoint, Paint.", "Google Chrome, Mozilla Firefox, Safari."], "a": 1, "e": "Oracle, MySQL, SQL Server, PostgreSQL đều là các Hệ QTCSDL phổ biến."},
+    {"n": 27, "b": "12", "l": "Nhận biết", "q": "Phần mềm Hệ QTCSDL hỗ trợ 4 nhóm chức năng chính nào?", "o": ["Thu thập dữ liệu; Chụp ảnh; In ấn báo cáo; Gửi thư điện tử.", "Định nghĩa dữ liệu; Cập nhật và truy xuất dữ liệu; Bảo mật và an toàn CSDL; Giao diện lập trình ứng dụng.", "Soạn thảo văn bản; Lập bảng tính; Trình chiếu; Duyệt web.", "Thiết kế đồ họa; Lập trình game; Quản lí mạng; Sao lưu đám mây."], "a": 1, "e": "4 nhóm chức năng của Hệ QTCSDL: Định nghĩa dữ liệu; Cập nhật và truy xuất; Bảo mật và an toàn CSDL; Giao diện lập trình ứng dụng."},
+    {"n": 28, "b": "12", "l": "Nhận biết", "q": "Chức năng \"cài đặt các ràng buộc toàn vẹn dữ liệu để kiểm soát tính đúng đắn của dữ liệu\" thuộc nhóm chức năng nào của Hệ QTCSDL?", "o": ["Định nghĩa dữ liệu.", "Bảo mật và an toàn CSDL.", "Giao diện lập trình ứng dụng.", "Cập nhật và truy xuất dữ liệu."], "a": 0, "e": "Nhóm Định nghĩa dữ liệu gồm: khai báo CSDL, tạo lập/sửa đổi kiến trúc và cài đặt các ràng buộc toàn vẹn dữ liệu."},
+    {"n": 29, "b": "12", "l": "Nhận biết", "q": "Chức năng \"kiểm soát các giao dịch để đảm bảo tính nhất quán của dữ liệu\" và \"cung cấp phương tiện sao lưu dự phòng (backup)\" thuộc nhóm chức năng nào của Hệ QTCSDL?", "o": ["Định nghĩa dữ liệu.", "Cập nhật và truy xuất dữ liệu.", "Giao diện lập trình ứng dụng.", "Bảo mật và an toàn CSDL."], "a": 3, "e": "Nhóm Bảo mật và an toàn CSDL gồm: kiểm soát quyền truy cập, kiểm soát giao dịch và sao lưu dự phòng (backup)."},
+    {"n": 30, "b": "12", "l": "Nhận biết", "q": "Phần mềm ứng dụng CSDL được xây dựng nhằm mục đích gì?", "o": ["Tự động cấp nguồn điện dự phòng cho máy chủ CSDL.", "Nén và giải nén các tệp đa phương tiện trên máy tính.", "Tương tác với Hệ QTCSDL để hỗ trợ người dùng khai thác thông tin từ CSDL một cách thuận tiện theo các yêu cầu xác định.", "Thay thế hoàn toàn Hệ QTCSDL trong việc quản lí tệp vật lí."], "a": 2, "e": "Phần mềm ứng dụng CSDL tương tác với Hệ QTCSDL để hỗ trợ người dùng khai thác thông tin thuận tiện."},
+    {"n": 31, "b": "12", "l": "Thông hiểu", "q": "Phát biểu nào sau đây phân biệt ĐÚNG sự khác nhau giữa Hệ QTCSDL và Hệ CSDL?", "o": ["Hệ QTCSDL bao hàm Hệ CSDL và toàn bộ phần mềm ứng dụng.", "Hệ QTCSDL là phần mềm hỗ trợ tạo lập, cập nhật, truy xuất CSDL; còn Hệ CSDL bao hàm Hệ QTCSDL, các CSDL và các phần mềm ứng dụng CSDL.", "Hệ CSDL chỉ dùng cho cá nhân, còn Hệ QTCSDL chỉ dùng cho doanh nghiệp lớn.", "Hệ QTCSDL và Hệ CSDL là hai tên gọi khác nhau của cùng một phần mềm."], "a": 1, "e": "Hệ QTCSDL là một thành phần phần mềm, còn Hệ CSDL là tổng thể bao gồm Hệ QTCSDL, các CSDL và các phần mềm ứng dụng."},
+    {"n": 32, "b": "12", "l": "Thông hiểu", "q": "Nếu KHÔNG sử dụng Hệ QTCSDL để khai thác CSDL thì người phát triển sẽ gặp khó khăn chính nào sau đây?", "o": ["Không thể kết nối máy tính với mạng Internet.", "Dữ liệu bắt buộc chỉ được lưu dưới dạng hình ảnh.", "Không thể cài đặt hệ điều hành trên máy tính.", "Phải tự xây dựng giải pháp trực tiếp tổ chức lưu trữ, cập nhật, truy xuất dữ liệu, gây khó khăn khi phát triển phần mềm và lãng phí nguồn lực."], "a": 3, "e": "Không có Hệ QTCSDL, người dùng phải tự xây dựng giải pháp trực tiếp, gây khó khăn và lãng phí nguồn lực."},
+    {"n": 33, "b": "12", "l": "Thông hiểu", "q": "Ưu điểm nổi bật của Hệ CSDL tập trung (ví dụ dùng MS Access) so với Hệ CSDL phân tán là gì?", "o": ["Dữ liệu được sao chép tự động trên hàng trăm máy chủ đặt ở nhiều thành phố.", "Dễ bảo trì, phát triển và thuận lợi trong công tác đảm bảo tính nhất quán dữ liệu và an ninh.", "Không cần kết nối mạng vẫn có thể triển khai trên phạm vi toàn quốc.", "Tốc độ xử lí không bao giờ phụ thuộc vào đường truyền mạng."], "a": 1, "e": "Hệ CSDL tập trung dễ bảo trì phát triển, thuận lợi đảm bảo tính nhất quán dữ liệu và an ninh."},
+    {"n": 34, "b": "12", "l": "Thông hiểu", "q": "Nhược điểm chính của Hệ CSDL tập trung khi triển khai trên diện rộng là gì?", "o": ["Dữ liệu bị phân tán trên quá nhiều máy tính nên không nhất quán.", "Đòi hỏi mạng máy tính phải ổn định và đường truyền mạng có tốc độ đáp ứng đủ nhanh.", "Kiến trúc quá phân mảnh nên không thể quản lí bảo mật.", "Không thể cài đặt Hệ QTCSDL trên máy chủ."], "a": 1, "e": "Khi triển khai diện rộng, Hệ CSDL tập trung đòi hỏi mạng ổn định và đường truyền tốc độ đủ nhanh."},
+    {"n": 35, "b": "12", "l": "Thông hiểu", "q": "Ưu điểm nổi bật của Hệ CSDL phân tán là gì?", "o": ["Tính sẵn sàng cao, dễ dàng mở rộng, độ tin cậy và an toàn dữ liệu được nâng cao.", "Chỉ cần lưu toàn bộ dữ liệu trên một máy tính cá nhân duy nhất.", "Kiến trúc cực kì đơn giản, chi phí duy trì thấp nhất.", "Luôn đảm bảo tuyệt đối tính nhất quán mà không cần đồng bộ."], "a": 0, "e": "Hệ CSDL phân tán có tính sẵn sàng cao, dễ mở rộng, độ tin cậy và an toàn dữ liệu được nâng cao."},
+    {"n": 36, "b": "12", "l": "Thông hiểu", "q": "Nhược điểm chính của Hệ CSDL phân tán là gì?", "o": ["Tính sẵn sàng thấp và rất khó mở rộng hệ thống.", "Chỉ cài đặt được trên một máy tính duy nhất như MS Access.", "Toàn bộ hệ thống sẽ ngừng hoạt động ngay nếu một máy trạm nhỏ bị hỏng.", "Kiến trúc phức tạp nên khó thiết kế và triển khai, chi phí duy trì cao, tính nhất quán của dữ liệu có thể bị ảnh hưởng."], "a": 3, "e": "Hệ CSDL phân tán có kiến trúc phức tạp, khó thiết kế/triển khai, chi phí duy trì cao và dễ ảnh hưởng tính nhất quán."},
+    {"n": 37, "b": "12", "l": "Vận dụng", "q": "Một tập đoàn bán lẻ có chi nhánh tại Hà Nội, Đà Nẵng, TP. Hồ Chí Minh và Cần Thơ; mỗi chi nhánh đều có máy chủ cài Hệ QTCSDL cùng CSDL cục bộ kết nối qua mạng máy tính. Mô hình này thuộc loại nào?", "o": ["Hệ thống lưu trữ thủ công không có CSDL.", "Hệ CSDL tập trung trên máy cá nhân.", "Hệ CSDL phân tán.", "Phần mềm soạn thảo văn bản trực tuyến."], "a": 2, "e": "CSDL lưu trữ trên nhiều máy tính khác nhau qua mạng máy tính là mô hình Hệ CSDL phân tán."},
+    {"n": 38, "b": "14", "l": "Nhận biết", "q": "Ngôn ngữ truy vấn SQL bao gồm 3 thành phần nào sau đây?", "o": ["HTML, CSS và JavaScript.", "CPU, RAM và ROM.", "DDL, DML và DCL.", "HTTP, FTP và TCP."], "a": 2, "e": "SQL gồm 3 thành phần: DDL (định nghĩa), DML (thao tác) và DCL (kiểm soát dữ liệu)."},
+    {"n": 39, "b": "14", "l": "Nhận biết", "q": "Trong SQL, nhóm lệnh nào sau đây thuộc thành phần DDL (ngôn ngữ định nghĩa dữ liệu)?", "o": ["CREATE DATABASE, CREATE TABLE, ALTER TABLE.", "SELECT, INSERT INTO, UPDATE, DELETE.", "ORDER BY, WHERE, INNER JOIN.", "GRANT, REVOKE."], "a": 0, "e": "DDL gồm CREATE DATABASE, CREATE TABLE, ALTER TABLE, PRIMARY KEY, FOREIGN KEY... REFERENCES..."},
+    {"n": 40, "b": "14", "l": "Nhận biết", "q": "Trong SQL, kiểu dữ liệu nào dùng để lưu trữ \"xâu kí tự có độ dài thay đổi, không vượt quá n kí tự\"?", "o": ["INTEGER", "BOOLEAN", "VARCHAR(n)", "CHAR(n)"], "a": 2, "e": "VARCHAR(n) lưu xâu kí tự có độ dài thay đổi tối đa n kí tự."},
+    {"n": 41, "b": "14", "l": "Nhận biết", "q": "Trong SQL, kiểu dữ liệu CHAR(n) (hay CHARACTER(n)) có đặc điểm gì khi xâu dữ liệu nhập vào có ít hơn n kí tự?", "o": ["Hệ thống báo lỗi và từ chối lưu dữ liệu.", "Các kí tự trống được thêm vào phía bên phải để đủ độ dài cố định n kí tự.", "Tự động rút ngắn độ dài lưu trữ bằng đúng độ dài xâu nhập vào.", "Tự động chuyển đổi xâu kí tự thành số nguyên INT."], "a": 1, "e": "CHAR(n) có độ dài cố định n kí tự; nếu ít hơn n thì các kí tự trống được thêm vào bên phải."},
+    {"n": 42, "b": "14", "l": "Nhận biết", "q": "Trong SQL, cặp kiểu dữ liệu BOOLEAN và REAL lần lượt biểu diễn loại giá trị nào?", "o": ["Số nguyên và Ngày tháng.", "Xâu kí tự thay đổi và Khóa chính.", "Xâu kí tự cố định và Thời gian.", "Kiểu lôgic (Đúng 1 / Sai 0) và Số thực dấu phẩy động."], "a": 3, "e": "BOOLEAN là kiểu lôgic (1/0); REAL là kiểu số thực dấu phẩy động."},
+    {"n": 43, "b": "14", "l": "Nhận biết", "q": "Trong SQL, định dạng chuẩn của kiểu dữ liệu DATE và TIME lần lượt là gì?", "o": ["'YYYY-MM-DD' và 'HH:MM:SS'", "'MM-DD-YYYY' và 'HH:MM'", "'DD-MM-YYYY' và 'SS:MM:HH'", "'YYYY/DD/MM' và 'MM:HH:SS'"], "a": 0, "e": "DATE có dạng 'YYYY-MM-DD' và TIME có dạng 'HH:MM:SS'."},
+    {"n": 44, "b": "14", "l": "Nhận biết", "q": "Trong câu truy vấn SQL, dấu kí tự nào được dùng để kết thúc một câu truy vấn?", "o": ["Dấu phẩy (,)", "Dấu chấm phẩy (;)", "Dấu chấm than (!)", "Dấu hai chấm (:)"], "a": 1, "e": "Dấu chấm phẩy ';' được dùng để kết thúc câu truy vấn SQL."},
+    {"n": 45, "b": "14", "l": "Thông hiểu", "q": "Sự khác biệt chính giữa SQL và ngôn ngữ lập trình thông thường (như Python, C++) là gì?", "o": ["SQL chỉ dùng để thiết kế giao diện web, còn ngôn ngữ lập trình chỉ dùng cho CSDL.", "SQL không thể chạy trên các Hệ QTCSDL phổ biến như MySQL hay SQL Server.", "SQL được thiết kế để làm việc với CSDL (truy xuất, cập nhật dữ liệu); còn ngôn ngữ lập trình thực hiện các tác vụ phức tạp khác như xử lí dữ liệu, tính toán và hiển thị kết quả.", "Ngôn ngữ lập trình không thể kết hợp với SQL trong cùng một ứng dụng."], "a": 2, "e": "SQL chuyên làm việc với CSDL, còn ngôn ngữ lập trình thực hiện xử lí, tính toán và hiển thị phức tạp hơn."},
+    {"n": 46, "b": "14", "l": "Thông hiểu", "q": "Trong câu truy vấn SELECT của SQL, mệnh đề WHERE và mệnh đề ORDER BY lần lượt có ý nghĩa gì?", "o": ["WHERE để chỉ định chọn các dòng thỏa mãn điều kiện; ORDER BY để sắp xếp các dòng kết quả theo thứ tự chỉ định.", "WHERE để liên kết các bảng; ORDER BY để xóa dữ liệu.", "WHERE để khai báo khóa chính; ORDER BY để khai báo khóa ngoài.", "WHERE để sắp xếp kết quả; ORDER BY để chọn bảng dữ liệu."], "a": 0, "e": "WHERE lọc các dòng thỏa mãn điều kiện, ORDER BY sắp xếp các dòng kết quả."},
+    {"n": 47, "b": "14", "l": "Thông hiểu", "q": "Trong câu truy vấn SELECT, từ khóa INNER JOIN được sử dụng với mục đích gì?", "o": ["Liên kết các bảng theo một điều kiện xác định.", "Thêm các dòng mới vào bảng dữ liệu.", "Xóa các dòng dữ liệu trùng lặp trong cùng một bảng.", "Cấp quyền truy cập bảng cho người dùng mới."], "a": 0, "e": "INNER JOIN dùng để liên kết các bảng theo điều kiện (đi kèm ON)."},
+    {"n": 48, "b": "14", "l": "Thông hiểu", "q": "Để lấy TẤT CẢ các cột và tất cả các dòng của bảng nhacsi, câu truy vấn SQL nào sau đây viết ĐÚNG cú pháp?", "o": ["SELECT * IN nhacsi;", "SELECT * FROM nhacsi;", "GET * FROM nhacsi;", "SELECT ALL FROM nhacsi;"], "a": 1, "e": "Kí hiệu '*' sau SELECT đại diện cho tất cả các cột của bảng, đi kèm FROM <tên_bảng>."},
+    {"n": 49, "b": "14", "l": "Vận dụng", "q": "Để khởi tạo CSDL có tên music và tạo bảng nhacsi gồm 2 cột: Aid (số nguyên) và TenNS (xâu độ dài thay đổi tối đa 64 kí tự), cặp câu lệnh SQL nào sau đây đúng?", "o": ["NEW DATABASE music;\nNEW TABLE nhacsi (Aid INT, TenNS CHAR(64));", "CREATE DATABASE music;\nCREATE TABLE nhacsi (Aid INT, TenNS VARCHAR(64));", "INSERT DATABASE music;\nALTER TABLE nhacsi (Aid INT, TenNS VARCHAR(64));", "CREATE TABLE music;\nCREATE DATABASE nhacsi (Aid INT, TenNS VARCHAR(64));"], "a": 1, "e": "Dùng CREATE DATABASE và CREATE TABLE với kiểu INT và VARCHAR(64)."},
+    {"n": 50, "b": "14", "l": "Vận dụng", "q": "Để thêm khóa chính là cột Sid cho bảng casi đã tồn tại trong CSDL music, câu truy vấn SQL nào sau đây đúng?", "o": ["INSERT INTO casi PRIMARY KEY (Sid);", "ALTER TABLE casi ADD PRIMARY KEY (Sid);", "CREATE TABLE casi ADD PRIMARY KEY (Sid);", "UPDATE TABLE casi SET PRIMARY KEY = Sid;"], "a": 1, "e": "Dùng ALTER TABLE <tên_bảng> ADD PRIMARY KEY (<tên_cột>);."},
+    {"n": 51, "b": "14", "l": "Vận dụng", "q": "Để tạo khóa ngoài cho cột Mid của bảng banthuam tham chiếu đến cột Mid của bảng bannhac, câu truy vấn SQL nào sau đây đúng cú pháp?", "o": ["CREATE FOREIGN KEY (Mid) ON banthuam TO bannhac(Mid);", "ALTER TABLE banthuam ADD FOREIGN KEY (Mid) REFERENCES bannhac(Mid);", "UPDATE banthuam SET FOREIGN KEY (Mid) = bannhac(Mid);", "SELECT FOREIGN KEY (Mid) FROM banthuam REFERENCES bannhac(Mid);"], "a": 1, "e": "Cú pháp: ALTER TABLE <bảng> ADD FOREIGN KEY (<cột>) REFERENCES <bảng_tham_chiếu>(<cột>);."},
+    {"n": 52, "b": "14", "l": "Vận dụng", "q": "Cho bảng bannhac gồm các dòng: ('0001', 1, 'Du kích sông Thao'), ('0002', 2, 'Trường ca sông Lô'), ('0005', 1, 'Việt Nam quê hương tôi'), ('0006', 2, 'Tiến về Hà Nội'). Câu truy vấn sau trả về kết quả gồm bao nhiêu dòng?\nSELECT Mid, TenBN\nFROM bannhac\nWHERE Aid = 1\nORDER BY TenBN;", "o": ["1 dòng.", "2 dòng.", "3 dòng.", "4 dòng."], "a": 1, "e": "Điều kiện WHERE Aid = 1 chọn ra 2 dòng là '0001' và '0005'."},
+    {"n": 53, "b": "14", "l": "Vận dụng", "q": "Để thêm hai nhạc sĩ mới là (5, 'Phú Quang') và (6, 'Phan Huỳnh Điểu') vào bảng nhacsi, câu truy vấn nào sau đây đúng?", "o": ["SELECT INTO nhacsi VALUES (5, 'Phú Quang'), (6, 'Phan Huỳnh Điểu');", "UPDATE nhacsi VALUES (5, 'Phú Quang'), (6, 'Phan Huỳnh Điểu');", "ADD INTO nhacsi VALUES (5, 'Phú Quang'), (6, 'Phan Huỳnh Điểu');", "INSERT INTO nhacsi VALUES (5, 'Phú Quang'), (6, 'Phan Huỳnh Điểu');"], "a": 3, "e": "Cú pháp thêm dòng mới: INSERT INTO <tên_bảng> VALUES <danh_sách_giá_trị>;."},
+    {"n": 54, "b": "14", "l": "Vận dụng", "q": "Để thay đổi tên nhạc sĩ ở dòng có Aid = 6 trong bảng nhacsi thành 'Hoàng Hiệp', câu truy vấn SQL nào sau đây viết ĐÚNG cú pháp?", "o": ["UPDATE nhacsi SET TenNS = 'Hoàng Hiệp' WHERE Aid = 6;", "INSERT INTO nhacsi VALUES (6, 'Hoàng Hiệp');", "ALTER TABLE nhacsi SET TenNS = 'Hoàng Hiệp' WHERE Aid = 6;", "DELETE FROM nhacsi SET TenNS = 'Hoàng Hiệp' WHERE Aid = 6;"], "a": 0, "e": "Cú pháp cập nhật: UPDATE <tên_bảng> SET <cột> = <giá_trị> WHERE <điều_kiện>;."},
+    {"n": 55, "b": "14", "l": "Vận dụng", "q": "Câu truy vấn SQL nào dùng để xóa bản nhạc có mã Mid = '0005' trong bảng bannhac?", "o": ["DROP TABLE bannhac WHERE Mid = '0005';", "DELETE FROM bannhac WHERE Mid = '0005';", "REMOVE FROM bannhac WHERE Mid = '0005';", "UPDATE bannhac DELETE Mid = '0005';"], "a": 1, "e": "Cú pháp xóa dòng: DELETE FROM <tên_bảng> WHERE <điều_kiện>;."},
+    {"n": 56, "b": "14", "l": "Vận dụng", "q": "Để lấy ra các cột Mid, Sid của bảng banthuam và cột TenBN của bảng bannhac bằng cách liên kết hai bảng theo khóa Mid, câu truy vấn nào sau đây đúng?", "o": ["SELECT Mid, Sid, TenBN\nFROM banthuam JOIN bannhac WHERE Aid = Sid;", "SELECT a.Mid, a.Sid, b.TenBN\nINNER JOIN banthuam a TO bannhac b ON a.Mid = b.Mid;", "SELECT a.Mid, a.Sid, b.TenBN\nFROM banthuam a INNER JOIN bannhac b ON a.Mid = b.Mid;", "SELECT a.Mid, a.Sid, b.TenBN\nFROM banthuam a, bannhac b ORDER BY a.Mid = b.Mid;"], "a": 2, "e": "Liên kết bảng banthuam (a) với bannhac (b) theo khóa Mid dùng FROM banthuam a INNER JOIN bannhac b ON a.Mid = b.Mid;."},
+    {"n": 57, "b": "14", "l": "Vận dụng cao", "q": "Để liên kết đồng thời 3 bảng banthuam (a), bannhac (b) và casi (c) nhằm lấy ra các cột a.Mid, a.Sid, b.TenBN, c.TenCS, câu truy vấn SQL nào sau đây đúng?", "o": ["SELECT a.Mid, a.Sid, b.TenBN, c.TenCS\nFROM banthuam a\nLEFT JOIN bannhac b ON a.Sid = b.Mid\nLEFT JOIN casi c ON a.Mid = c.Sid;", "SELECT a.Mid, a.Sid, b.TenBN, c.TenCS\nJOIN banthuam a, bannhac b, casi c;", "SELECT a.Mid, a.Sid, b.TenBN, c.TenCS\nFROM banthuam a\nLEFT JOIN bannhac b ON a.Mid = b.Mid\nLEFT JOIN casi c ON a.Sid = c.Sid;", "SELECT Mid, Sid, TenBN, TenCS\nFROM banthuam, bannhac, casi\nWHERE Mid = Sid;"], "a": 2, "e": "Bảng banthuam liên kết với bannhac qua Mid (a.Mid = b.Mid) và liên kết với casi qua Sid (a.Sid = c.Sid)."},
+    {"n": 58, "b": "14", "l": "Vận dụng cao", "q": "Để thu hồi quyền DELETE trên bảng nhacsi trong CSDL music đối với người dùng mod, đồng thời cấp quyền SELECT trên tất cả các bảng trong CSDL music cho người dùng guest, cặp câu lệnh DCL nào sau đây chính xác?", "o": ["REVOKE delete ON music.nhacsi FROM mod;\nGRANT select ON music.* TO guest;", "DELETE privilege ON music.nhacsi FROM mod;\nADD select ON music.* TO guest;", "REVOKE delete ON music.* FROM mod;\nGRANT select ON music.nhacsi TO guest;", "REVOKE delete ON music.nhacsi TO mod;\nGRANT select ON music.* FROM guest;"], "a": 0, "e": "GRANT dùng TO (dấu * là tất cả bảng), REVOKE dùng FROM."},
+    {"n": 59, "b": "15", "l": "Nhận biết", "q": "Trong mô hình phân quyền truy cập CSDL (gồm GUEST, MODERATOR, MASTER_MOD, ADMIN), nhóm người dùng GUEST có quyền hạn nào?", "o": ["Có quyền thêm mới dữ liệu nhưng không được xóa, sửa.", "Chỉ có quyền tìm kiếm, xem các dữ liệu đã có.", "Có toàn quyền đối với CSDL.", "Có quyền sửa, xóa dữ liệu nhưng không được sửa cấu trúc dữ liệu."], "a": 1, "e": "GUEST chỉ có quyền tìm kiếm, xem các dữ liệu đã có (SELECT)."},
+    {"n": 60, "b": "15", "l": "Nhận biết", "q": "Trong mô hình phân quyền truy cập CSDL, sự khác nhau giữa nhóm MODERATOR và MASTER_MOD là gì?", "o": ["MODERATOR có quyền thêm mới dữ liệu (không được sửa, xóa); MASTER_MOD có quyền sửa, xóa dữ liệu (không được sửa cấu trúc dữ liệu).", "MODERATOR được sửa cấu trúc bảng; MASTER_MOD chỉ được thêm dòng mới.", "MODERATOR và MASTER_MOD có quyền hạn hoàn toàn giống nhau.", "MODERATOR có toàn quyền trên hệ thống; MASTER_MOD chỉ có quyền xem dữ liệu."], "a": 0, "e": "MODERATOR chỉ thêm mới; MASTER_MOD sửa/xóa dữ liệu nhưng không sửa cấu trúc; ADMIN toàn quyền."},
+    {"n": 61, "b": "15", "l": "Nhận biết", "q": "Bảo đảm an toàn dữ liệu là việc làm nhằm mục đích gì?", "o": ["Cho phép mọi người dùng Internet đều có quyền chỉnh sửa CSDL.", "Tăng tốc độ gõ văn bản cho nhân viên văn phòng.", "Loại bỏ hoàn toàn nhu cầu lập mật khẩu cho tài khoản.", "Đảm bảo để dữ liệu trong CSDL không bị sai lệch, mất mát khi hệ thống phần cứng, phần mềm gặp sự cố rủi ro."], "a": 3, "e": "Bảo đảm an toàn dữ liệu giúp dữ liệu không bị sai lệch, mất mát khi phần cứng, phần mềm gặp sự cố."},
+    {"n": 62, "b": "15", "l": "Nhận biết", "q": "Chức năng nào sau đây được hầu hết các Hệ QTCSDL hỗ trợ sẵn để phục vụ việc bảo đảm an toàn dữ liệu?", "o": ["Ngăn chặn hoàn toàn mọi lỗi gõ sai của người nhập liệu.", "Tự động phát điện khi mất điện lưới.", "Sao lưu dữ liệu định kì và phục hồi dữ liệu từ bản sao lưu gần nhất.", "Tự động thay thế ổ cứng hỏng bằng phần mềm."], "a": 2, "e": "Các Hệ QTCSDL đều hỗ trợ sao lưu định kì (backup) và phục hồi dữ liệu (restore)."},
+    {"n": 63, "b": "15", "l": "Thông hiểu", "q": "Nội dung nào sau đây KHÔNG thuộc một \"chính sách bảo mật toàn diện\" của hệ CSDL?", "o": ["Công khai mật khẩu tài khoản quản trị (ADMIN) để mọi nhân viên dễ đăng nhập.", "Biện pháp giám sát hoạt động hệ thống, lưu biên bản và kế hoạch xử lí tình huống.", "Danh sách các nhóm người dùng và tài khoản truy xuất với quyền hạn tương ứng.", "Quy định về ý thức và trách nhiệm của người dùng đối với tài khoản và dữ liệu."], "a": 0, "e": "Công khai mật khẩu ADMIN vi phạm nghiêm trọng nguyên tắc bảo mật."},
+    {"n": 64, "b": "15", "l": "Thông hiểu", "q": "Khi xảy ra sự cố \"hệ thống cấp điện ngừng đột ngột vì những lí do khác\", giải pháp khắc phục trực tiếp và hiệu quả nhất là gì?", "o": ["Sử dụng bộ lưu điện (UPS).", "Cài đặt lại phần mềm chống virus.", "Xóa bớt các bảng dữ liệu cũ.", "Thay đổi tên tài khoản người dùng."], "a": 0, "e": "Giải pháp cho sự cố mất điện đột ngột là trang bị bộ lưu điện (UPS)."},
+    {"n": 65, "b": "15", "l": "Thông hiểu", "q": "Ghép ĐÚNG hai sự cố nguồn điện còn lại với giải pháp khắc phục tương ứng trong bài học:\n(1) Hệ thống cấp điện không đủ công suất.\n(2) Hệ thống cấp điện bị quá tải do nhu cầu sử dụng điện tăng đột biến.", "o": ["(1) Xây dựng hệ thống đủ công suất; (2) Thường xuyên kiểm tra hệ thống cấp điện.", "(1) Thường xuyên kiểm tra hệ thống cấp điện; (2) Xóa bớt phần mềm ứng dụng.", "(1) Dùng bộ lưu điện; (2) Khóa tài khoản người dùng GUEST.", "(1) Sao lưu dữ liệu định kì; (2) Thay ổ cứng trước khi hết tuổi thọ."], "a": 0, "e": "Không đủ công suất → xây hệ thống đủ công suất; quá tải đột biến → thường xuyên kiểm tra."},
+    {"n": 66, "b": "15", "l": "Thông hiểu", "q": "Để hạn chế sự cố \"thiết bị lưu trữ bị hư hỏng vì quá tuổi thọ\", người quản trị hệ thống cần áp dụng giải pháp nào?", "o": ["Thu hồi toàn bộ quyền truy cập của nhóm GUEST.", "Quản lí thời gian sử dụng của thiết bị lưu trữ và thay thế trước khi thiết bị hư hỏng.", "Chỉ bật máy chủ 1 giờ mỗi ngày.", "Chỉ dùng Hệ CSDL tập trung thay vì phân tán."], "a": 1, "e": "Cần quản lí thời gian sử dụng và chủ động thay thế thiết bị trước khi hư hỏng."},
+    {"n": 67, "b": "15", "l": "Thông hiểu", "q": "Tại sao trong chính sách bảo mật và an toàn CSDL vẫn bắt buộc phải có quy định về \"ý thức và trách nhiệm của người dùng và người vận hành hệ thống\" dù công nghệ bảo vệ đã rất tốt?", "o": ["Vì hệ thống máy tính không có chức năng đặt mật khẩu.", "Vì chỉ người dùng mới có quyền nâng cấp phần cứng máy chủ.", "Vì nếu người dùng/người vận hành thiếu ý thức bảo vệ tài khoản, mật khẩu hoặc chìa khóa truy cập thì kẻ xấu vẫn dễ dàng xâm nhập và gây hại dữ liệu.", "Vì quy định về ý thức có thể thay thế hoàn toàn phần mềm sao lưu."], "a": 2, "e": "Con người thiếu ý thức bảo vệ tài khoản sẽ làm vô hiệu hóa các lớp bảo vệ kĩ thuật."},
+    {"n": 68, "b": "15", "l": "Vận dụng", "q": "Để phòng ngừa mất dữ liệu khi thiết bị lưu trữ bị hư hỏng bất ngờ vì các lí do ngoài dự kiến, giải pháp quan trọng nhất cần thực hiện là gì?", "o": ["Tăng công suất nguồn điện lưới.", "Đổi kiểu dữ liệu từ CHAR sang VARCHAR.", "Phân quyền thêm nhiều tài khoản ADMIN.", "Sao lưu dữ liệu định kì."], "a": 3, "e": "Sao lưu dữ liệu định kì giúp phục hồi dữ liệu khi thiết bị hư hỏng bất ngờ."},
+    {"n": 69, "b": "15", "l": "Vận dụng", "q": "Trên một trang web nghe nhạc trực tuyến: mọi người dùng Internet không cần đăng nhập đều được tìm kiếm và xem danh sách bản nhạc, ca sĩ, nhạc sĩ; một số người dùng xác định được nhập thêm dữ liệu mới nhưng không được xóa, sửa. Hai đối tượng này tương ứng với nhóm quyền nào?", "o": ["GUEST và MASTER_MOD.", "GUEST và MODERATOR.", "MASTER_MOD và ADMIN.", "MODERATOR và ADMIN."], "a": 1, "e": "Chỉ xem thuộc GUEST; chỉ thêm mới dữ liệu thuộc MODERATOR."},
+    {"n": 70, "b": "15", "l": "Vận dụng cao", "q": "Một trung tâm tiếng Anh có CSDL quản lí điểm gồm 4 bảng: diemnghe, diemnoi, diemdoc, diemviet. Học viên chỉ được xem điểm; 4 giáo viên mỗi người chỉ được thêm, sửa, xóa điểm ở đúng bảng môn mình dạy; 1 quản trị viên có toàn quyền. Phương án phân quyền nào sau đây hợp lí nhất?", "o": ["Cấp toàn quyền cho cả 4 giáo viên trên cả 4 bảng; học viên dùng tài khoản ADMIN.", "Cấp quyền SELECT, INSERT, UPDATE, DELETE cho học viên; giáo viên chỉ có quyền SELECT.", "Chỉ tạo 1 tài khoản chung cho tất cả học viên và giáo viên để dễ quản lí.", "Tạo tài khoản guest (chỉ quyền SELECT) cho học viên; tạo 4 tài khoản riêng cho 4 giáo viên với quyền INSERT, UPDATE, DELETE chỉ trên bảng môn tương ứng; tạo 1 tài khoản admin toàn quyền."], "a": 3, "e": "Học viên (guest) chỉ đọc (SELECT); mỗi giáo viên chỉ cập nhật đúng bảng môn mình dạy; admin toàn quyền."}
+  ]
+};
+
+const DEFAULT_VOCAB_DECK = {
+  id: "sample-ielts-hometown",
+  title: "Sample: IELTS Hometown Vocabulary",
+  icon: "🇬🇧",
+  createdAt: 1700000000000,
+  words: [
+    { word: "bustling", ipa: "/ˈbʌs.lɪŋ/", pos: "adj", meaning: "nhộn nhịp, hối hả", example: "Ho Chi Minh City is a bustling metropolis full of energy.", blankSentence: "Ho Chi Minh City is a _____ metropolis full of energy.", blankHintVi: "Thành phố Hồ Chí Minh là một đô thị nhộn nhịp tràn đầy năng lượng." },
+    { word: "tranquil", ipa: "/ˈtræŋ.kwɪl/", pos: "adj", meaning: "yên bình, tĩnh lặng", example: "I love spending weekends in my tranquil hometown.", blankSentence: "I love spending weekends in my _____ hometown.", blankHintVi: "Tôi thích dành cuối tuần ở quê hương yên bình của mình." },
+    { word: "picturesque", ipa: "/ˌpɪk.tʃərˈesk/", pos: "adj", meaning: "đẹp như tranh vẽ", example: "We visited a picturesque village surrounded by green hills.", blankSentence: "We visited a _____ village surrounded by green hills.", blankHintVi: "Chúng tôi đã đến thăm một ngôi làng đẹp như tranh vẽ được bao quanh bởi những ngọn đồi xanh." },
+    { word: "amenities", ipa: "/əˈmiː.nə.tiz/", pos: "n", meaning: "tiện nghi, cơ sở vật chất", example: "The new residential area offers modern amenities like parks and gyms.", blankSentence: "The new residential area offers modern _____ like parks and gyms.", blankHintVi: "Khu dân cư mới cung cấp các tiện nghi hiện đại như công viên và phòng tập." },
+    { word: "hospitable", ipa: "/hɒsˈpɪt.ə.bəl/", pos: "adj", meaning: "hiếu khách, thân thiện", example: "Local people in my province are extremely warm and hospitable.", blankSentence: "Local people in my province are extremely warm and _____.", blankHintVi: "Người dân địa phương ở tỉnh tôi cực kỳ ấm áp và hiếu khách." },
+    { word: "heritage", ipa: "/ˈher.ɪ.tɪdʒ/", pos: "n", meaning: "di sản (văn hóa, lịch sử)", example: "Hoi An Ancient Town is famous for its rich cultural heritage.", blankSentence: "Hoi An Ancient Town is famous for its rich cultural _____.", blankHintVi: "Phố cổ Hội An nổi tiếng với di sản văn hóa phong phú." },
+    { word: "commute", ipa: "/kəˈmjuːt/", pos: "v", meaning: "đi lại hằng ngày (đi làm/học)", example: "Many people commute to the city center by motorbike every day.", blankSentence: "Many people _____ to the city center by motorbike every day.", blankHintVi: "Nhiều người đi lại hằng ngày vào trung tâm thành phố bằng xe máy." },
+    { word: "vibrant", ipa: "/ˈvaɪ.brənt/", pos: "adj", meaning: "sôi động, đầy sức sống", example: "The night market creates a vibrant atmosphere for tourists.", blankSentence: "The night market creates a _____ atmosphere for tourists.", blankHintVi: "Chợ đêm tạo nên một bầu không khí sôi động cho khách du lịch." }
+  ]
+};
+
+/* =========================================================
+   APP STATE & HELPERS
+   ========================================================= */
+const app = document.getElementById("app");
+const navActions = document.getElementById("nav-actions");
+const mainTabsBar = document.getElementById("main-tabs-bar");
+const mainTabsInner = document.getElementById("main-tabs-inner");
+const KEYS = "ABCD";
+const LEVELS = ["Tất cả", "Nhận biết", "Thông hiểu", "Vận dụng", "Vận dụng cao"];
+
+let sessionUser = null; // { username, displayName, role: 'admin'|'guest' }
+let activeTab = "quiz"; // quiz | english | leaderboard | accounts
+let subView = "home";   // home | upload | lobby | play | result | roadmap | fc | match | blank | write
+let accountsList = [];
+let quizNotes = [];
+let vocabDecks = [];
+let monthlyXpDocs = [];
+let selectedMonth = getCurrentMonthKey();
+
+let activeNote = null;
+let quizOpts = { shufQ: false, shufA: true, level: "Tất cả" };
+let quizState = null;
+
+let activeDeck = null;
+let engState = null;
+let snowEnabled = true;
+
+function getCurrentMonthKey() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+}
+
+const el = (tag, cls, txt) => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (txt != null) e.textContent = txt;
+  return e;
+};
+
+const shuffle = (arr) => {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+};
+
+function escapeHtml(s) {
+  return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove("show"), 3200);
+}
+
+// Copy helper using execCommand (iframe-safe)
+function copyText(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand("copy");
+    showToast("📋 Đã sao chép vào bộ nhớ tạm!");
+  } catch (e) {
+    showToast("Không thể sao chép tự động.");
+  }
+  document.body.removeChild(ta);
+}
+
+// Custom Confirm Modal
+const dialogModal = document.getElementById("dialog-modal");
+document.getElementById("dialog-close").onclick = () => dialogModal.classList.remove("open");
+dialogModal.onclick = (e) => { if (e.target === dialogModal) dialogModal.classList.remove("open"); };
+
+function openConfirm({ title, message, confirmText = "Xác nhận", danger = false, onConfirm }) {
+  document.getElementById("dialog-title").textContent = title;
+  const body = document.getElementById("dialog-body");
+  body.replaceChildren();
+  body.append(el("p", 0, message));
+  const row = el("div");
+  row.style.cssText = "display:flex;gap:10px;margin-top:8px";
+  const cBtn = el("button", "btn-sec", "Hủy");
+  cBtn.onclick = () => dialogModal.classList.remove("open");
+  const okBtn = el("button", danger ? "btn-red" : "btn-pri", confirmText);
+  okBtn.onclick = () => { dialogModal.classList.remove("open"); onConfirm(); };
+  row.append(cBtn, okBtn);
+  body.append(row);
+  dialogModal.classList.add("open");
+}
+
+/* =========================================================
+   SQL & LATEX (KaTeX) RICH RENDERER
+   ========================================================= */
+const SQL_LINE_RE = /^\s*(SELECT|FROM|WHERE|ORDER BY|GROUP BY|CREATE|ALTER|DROP|INSERT|UPDATE|DELETE|GRANT|REVOKE|NEW|ADD|JOIN|INNER|LEFT|RIGHT|ON|AND|OR|VALUES|SET)\b/i;
+const SQL_KW_RE = /\b(SELECT|FROM|WHERE|ORDER BY|GROUP BY|CREATE DATABASE|CREATE TABLE|CREATE|ALTER TABLE|ALTER|DROP TABLE|DROP|INSERT INTO|INSERT|UPDATE|DELETE FROM|DELETE|GRANT|REVOKE|INNER JOIN|LEFT JOIN|RIGHT JOIN|JOIN|ON|AND|OR|VALUES|SET|ADD PRIMARY KEY|ADD FOREIGN KEY|PRIMARY KEY|FOREIGN KEY|REFERENCES|TO|AS|INT|INTEGER|CHAR|VARCHAR|BOOLEAN|REAL|DATE|TIME)\b/gi;
+
+function highlightSQL(code) {
+  let html = escapeHtml(code);
+  html = html.replace(/'([^']*)'/g, "<span class='sql-str'>'$1'</span>");
+  html = html.replace(SQL_KW_RE, "<span class='sql-kw'>$1</span>");
+  return html;
+}
+
+function renderRich(text) {
+  const container = el("span");
+  let buf = [], isCode = false;
+  const flush = () => {
+    if (!buf.length) return;
+    if (isCode) {
+      const sp = el("span", "sql-block");
+      sp.innerHTML = highlightSQL(buf.join("\n"));
+      container.append(sp);
+    } else {
+      container.append(el("span", "txt-block", buf.join("\n")));
+    }
+    buf = [];
+  };
+  String(text || "").split("\n").forEach((line) => {
+    const codeLine = /^[\x20-\x7E]+$/.test(line) && SQL_LINE_RE.test(line);
+    if (codeLine !== isCode) { flush(); isCode = codeLine; }
+    buf.push(line);
+  });
+  flush();
+
+  if (typeof window.renderMathInElement === "function") {
+    try {
+      window.renderMathInElement(container, {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "$", right: "$", display: false },
+          { left: "\\(", right: "\\)", display: false },
+          { left: "\\[", right: "\\]", display: true }
+        ],
+        throwOnError: false
+      });
+    } catch (e) {}
+  }
+  return container;
+}
+
+function levelClass(lvl) {
+  if (lvl === "Nhận biết") return "tag-nb";
+  if (lvl === "Thông hiểu") return "tag-th";
+  if (lvl === "Vận dụng") return "tag-vd";
+  return "tag-vdc";
+}
+
+/* =========================================================
+   FIREBASE BACKGROUND INIT & REALTIME SYNC
+   ========================================================= */
+async function initFirebase() {
+  if (!firebaseConfig) {
+    // Offline/Local fallback arrays
+    accountsList = [{ username: ADMIN_USER, password: ADMIN_PASS, displayName: "Trần Khôi (Admin)", role: "admin" }];
+    quizNotes = [DEFAULT_NOTE_1];
+    vocabDecks = [DEFAULT_VOCAB_DECK];
+    renderApp();
+    return;
+  }
+
+  try {
+    fbApp = initializeApp(firebaseConfig);
+    auth = getAuth(fbApp);
+    db = getFirestore(fbApp);
+
+    // RULE 3: Authenticate BEFORE any Firestore operations
+    if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+      await signInWithCustomToken(auth, __initial_auth_token);
+    } else {
+      await signInAnonymously(auth);
+    }
+    fbUser = auth.currentUser;
+    firebaseReady = true;
+
+    // Ensure default Admin account exists in Firestore
+    await setDoc(accountDoc(ADMIN_USER), {
+      username: ADMIN_USER,
+      password: ADMIN_PASS,
+      displayName: "Trần Khôi (Admin)",
+      role: "admin",
+      createdAt: 1700000000000
+    }, { merge: true });
+
+    // Start realtime listeners (RULE 2: simple collection queries, sort in JS)
+    onSnapshot(accountsCol(), (snap) => {
+      const list = [];
+      snap.forEach((d) => list.push(d.data()));
+      list.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+      accountsList = list;
+      if (sessionUser && activeTab === "accounts") renderApp();
+    }, (err) => console.error("accounts snapshot:", err));
+
+    onSnapshot(quizNotesCol(), async (snap) => {
+      if (snap.empty) {
+        // Seed Note 1 once if collection is completely empty
+        await setDoc(quizNoteDoc(DEFAULT_NOTE_1.id), DEFAULT_NOTE_1);
+        return;
+      }
+      const list = [];
+      snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+      list.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+      quizNotes = list;
+      if (sessionUser && activeTab === "quiz" && subView === "home") renderApp();
+    }, (err) => console.error("quizNotes snapshot:", err));
+
+    onSnapshot(vocabDecksCol(), async (snap) => {
+      if (snap.empty) {
+        await setDoc(vocabDeckDoc(DEFAULT_VOCAB_DECK.id), DEFAULT_VOCAB_DECK);
+        return;
+      }
+      const list = [];
+      snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+      list.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+      vocabDecks = list;
+      if (sessionUser && activeTab === "english" && subView === "home") renderApp();
+    }, (err) => console.error("vocabDecks snapshot:", err));
+
+    onSnapshot(monthlyXpCol(), (snap) => {
+      const list = [];
+      snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+      monthlyXpDocs = list;
+      if (sessionUser && (activeTab === "leaderboard" || activeTab === "accounts")) renderApp();
+    }, (err) => console.error("monthlyXp snapshot:", err));
+
+  } catch (err) {
+    console.error("Firebase init error:", err);
+    accountsList = [{ username: ADMIN_USER, password: ADMIN_PASS, displayName: "Trần Khôi (Admin)", role: "admin" }];
+    quizNotes = [DEFAULT_NOTE_1];
+    vocabDecks = [DEFAULT_VOCAB_DECK];
+  }
+  renderApp();
+}
+
+/* =========================================================
+   XP AWARDING ENGINE (MONTHLY LEADERBOARD)
+   ========================================================= */
+async function awardXP(amount, category) {
+  if (!sessionUser || amount <= 0) return;
+  const month = getCurrentMonthKey();
+  const docId = `${month}_${sessionUser.username}`;
+  const existing = monthlyXpDocs.find((d) => d.id === docId) || {
+    id: docId,
+    month,
+    username: sessionUser.username,
+    displayName: sessionUser.displayName,
+    role: sessionUser.role,
+    quiz: 0,
+    flashcard: 0,
+    matching: 0,
+    fillblank: 0,
+    writing: 0,
+    total: 0
+  };
+
+  const updated = {
+    ...existing,
+    displayName: sessionUser.displayName,
+    [category]: (existing[category] || 0) + amount,
+    total: (existing.total || 0) + amount,
+    updatedAt: Date.now()
+  };
+
+  showToast(`✨ +${amount} XP vào Bảng xếp hạng tháng ${month}!`);
+
+  if (firebaseReady && fbUser) {
+    try {
+      await setDoc(monthlyXpDoc(docId), updated, { merge: true });
+    } catch (e) { console.error("XP save error:", e); }
+  } else {
+    const idx = monthlyXpDocs.findIndex((d) => d.id === docId);
+    if (idx >= 0) monthlyXpDocs[idx] = updated;
+    else monthlyXpDocs.push(updated);
+  }
+}
+
+function getUserMonthXP(username, month = getCurrentMonthKey()) {
+  const rec = monthlyXpDocs.find((d) => d.month === month && d.username === username);
+  return rec ? (rec.total || 0) : 0;
+}
+
+/* =========================================================
+   GEMINI API HELPER (EXPONENTIAL BACKOFF)
+   ========================================================= */
+async function callGemini(payload) {
+  const apiKey = "";
+  const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+  const delays = [1000, 2000, 4000];
+  for (let i = 0; i <= delays.length; i++) {
+    try {
+      const res = await fetch(apiUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      if (res.ok) return await res.json();
+      if (i < delays.length) await new Promise((r) => setTimeout(r, delays[i]));
+    } catch (e) {
+      if (i < delays.length) await new Promise((r) => setTimeout(r, delays[i]));
+    }
+  }
+  throw new Error("Không thể kết nối AI. Vui lòng thử lại sau.");
+}
+
+/* =========================================================
+   NAVBAR & MAIN TABS RENDERER
+   ========================================================= */
+function renderChrome() {
+  navActions.replaceChildren();
+
+  const snowBtn = el("button", "icon-btn" + (snowEnabled ? " active" : ""), "❄️");
+  snowBtn.title = "Bật/tắt tuyết rơi";
+  snowBtn.onclick = () => { snowEnabled = !snowEnabled; snowBtn.classList.toggle("active", snowEnabled); };
+  navActions.append(snowBtn);
+
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  const themeBtn = el("button", "icon-btn", isDark ? "☀️" : "🌙");
+  themeBtn.title = "Đổi chế độ Sáng/Tối";
+  themeBtn.onclick = () => {
+    document.documentElement.setAttribute("data-theme", isDark ? "light" : "dark");
+    renderChrome();
+  };
+  navActions.append(themeBtn);
+
+  if (sessionUser) {
+    const outBtn = el("button", "icon-btn");
+    outBtn.innerHTML = `🚪 <span class="lbl">Đăng xuất</span>`;
+    outBtn.onclick = () => {
+      openConfirm({
+        title: "Đăng xuất",
+        message: `Đăng xuất khỏi tài khoản ${sessionUser.username}?`,
+        confirmText: "Đăng xuất",
+        danger: true,
+        onConfirm: () => {
+          sessionUser = null;
+          activeTab = "quiz";
+          subView = "home";
+          renderApp();
+        }
+      });
+    };
+    navActions.append(outBtn);
+
+    mainTabsBar.style.display = "block";
+    mainTabsInner.replaceChildren();
+    const tabs = [
+      ["quiz", "📝 Trắc nghiệm"],
+      ["english", "🇬🇧 Tiếng Anh"],
+      ["leaderboard", "🏆 Xếp hạng"]
+    ];
+    if (sessionUser.role === "admin") tabs.push(["accounts", "👥 Tài khoản"]);
+
+    tabs.forEach(([key, label]) => {
+      const b = el("button", "mtab" + (activeTab === key ? " active" : ""), label);
+      b.onclick = () => {
+        activeTab = key;
+        subView = "home";
+        renderApp();
+      };
+      mainTabsInner.append(b);
+    });
+  } else {
+    mainTabsBar.style.display = "none";
+  }
+}
+
+document.getElementById("brand-home").onclick = () => {
+  if (!sessionUser) return;
+  activeTab = "quiz";
+  subView = "home";
+  renderApp();
+};
+
+/* =========================================================
+   MAIN ROUTER
+   ========================================================= */
+function renderApp() {
+  renderChrome();
+  if (!sessionUser) { renderLoginScreen(); return; }
+
+  if (activeTab === "quiz") {
+    if (subView === "home") renderQuizHome();
+    else if (subView === "upload") renderQuizUpload();
+    else if (subView === "lobby") renderQuizLobby();
+    else if (subView === "play") renderQuizPlay();
+    else if (subView === "result") renderQuizResult();
+  } else if (activeTab === "english") {
+    if (subView === "home") renderEnglishHome();
+    else if (subView === "upload") renderVocabUpload();
+    else if (subView === "roadmap") renderEnglishRoadmap();
+    else if (subView === "fc") renderFlashcards();
+    else if (subView === "match") renderMatching();
+    else if (subView === "blank") renderFillBlank();
+    else if (subView === "write") renderSentenceWriting();
+  } else if (activeTab === "leaderboard") {
+    renderLeaderboard();
+  } else if (activeTab === "accounts") {
+    renderAccountsAdmin();
+  }
+}
+
+/* =========================================================
+   SCREEN: LOGIN (USERNAME + PASSWORD)
+   ========================================================= */
+function renderLoginScreen() {
+  app.replaceChildren();
+  window.scrollTo(0, 0);
+
+  const card = el("section", "auth-card");
+  const head = el("div", "auth-head");
+  head.innerHTML = `
+    <div class="auth-ico">🎅</div>
+    <h1>Noel Study Hub 🎄</h1>
+    <p>Đăng nhập bằng tài khoản được cấp để ôn tập Trắc nghiệm, học Tiếng Anh 4 bước và đua Top XP tháng!</p>
+  `;
+  card.append(head);
+
+  const errBox = el("div", "err-box");
+  errBox.style.display = "none";
+  card.append(errBox);
+
+  const form = el("form");
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    const u = uInp.value.trim();
+    const p = pInp.value;
+    if (!u || !p) {
+      errBox.textContent = "Vui lòng nhập đầy đủ tên tài khoản và mật khẩu.";
+      errBox.style.display = "block";
+      return;
+    }
+
+    // Check Admin hardcoded first, then Firestore accounts
+    if (u === ADMIN_USER && p === ADMIN_PASS) {
+      sessionUser = { username: ADMIN_USER, displayName: "Trần Khôi (Admin)", role: "admin" };
+      showToast("🎄 Chào mừng Admin Trần Khôi!");
+      renderApp();
+      return;
+    }
+
+    const found = accountsList.find((acc) => acc.username === u && acc.password === p);
+    if (found) {
+      sessionUser = {
+        username: found.username,
+        displayName: found.displayName || found.username,
+        role: found.role || "guest"
+      };
+      showToast(`🎄 Chào mừng ${sessionUser.displayName}!`);
+      renderApp();
+    } else {
+      errBox.textContent = "Sai tên tài khoản hoặc mật khẩu. Vui lòng kiểm tra lại!";
+      errBox.style.display = "block";
+    }
+  };
+
+  form.append(el("label", "field-lbl", "Tên tài khoản"));
+  const uWrap = el("div", "input-wrap");
+  const uInp = el("input", "input-field");
+  uInp.placeholder = "Nhập tên tài khoản...";
+  uInp.autocomplete = "username";
+  uWrap.append(uInp);
+  form.append(uWrap);
+
+  form.append(el("label", "field-lbl", "Mật khẩu"));
+  const pWrap = el("div", "input-wrap");
+  const pInp = el("input", "input-field");
+  pInp.type = "password";
+  pInp.placeholder = "Nhập mật khẩu...";
+  pInp.autocomplete = "current-password";
+  const eye = el("button", "pw-eye", "👁️");
+  eye.type = "button";
+  eye.onclick = () => {
+    pInp.type = pInp.type === "password" ? "text" : "password";
+    eye.textContent = pInp.type === "password" ? "👁️" : "🙈";
+  };
+  pWrap.append(pInp, eye);
+  form.append(pWrap);
+
+  const subBtn = el("button", "btn-pri", "🎄 Đăng nhập ngay");
+  subBtn.type = "submit";
+  form.append(subBtn);
+  card.append(form);
+
+  const foot = el("p", 0, "🔒 Tài khoản Khách do Quản trị viên tạo và cấp riêng.");
+  foot.style.cssText = "text-align:center;font-size:0.8rem;color:var(--mute);margin:16px 0 0";
+  card.append(foot);
+  app.append(card);
+}
+
+/* =========================================================
+   TAB 1: QUIZ NOTES (HOME, UPLOAD, LOBBY, PLAY, RESULT)
+   ========================================================= */
+function renderQuizHome() {
+  app.replaceChildren();
+  window.scrollTo(0, 0);
+
+  const myXp = getUserMonthXP(sessionUser.username);
+  const hero = el("section", "hero");
+  hero.innerHTML = `
+    <div class="hero-tag">🎄 ${sessionUser.role === "admin" ? "Quản trị viên" : "Học viên"} • ${escapeHtml(sessionUser.displayName)}</div>
+    <h1>Kho Note Trắc Nghiệm Đa Môn</h1>
+    <p>Chọn môn học để luyện đề theo từng bài, xem giải thích chi tiết và tích lũy XP đua Top tháng!</p>
+    <div class="hero-stats">
+      <div class="stat-chip">📚 <strong>${quizNotes.length}</strong> Note môn học</div>
+      <div class="stat-chip">⭐ <strong>${myXp} XP</strong> tháng này</div>
+    </div>
+  `;
+  app.append(hero);
+
+  if (sessionUser.role === "admin") {
+    const upBtn = el("button", "btn-gold", "➕ Tải file .docx tạo Note Quiz mới");
+    upBtn.style.marginBottom = "16px";
+    upBtn.onclick = () => { subView = "upload"; renderApp(); };
+    app.append(upBtn);
+  }
+
+  const grid = el("section", "grid-2");
+  quizNotes.forEach((note, idx) => {
+    const chCount = Object.keys(note.chapters || {}).length || 1;
+    const qCount = note.questions?.length || 0;
+    const card = el("div", "card-item");
+    card.onclick = () => {
+      activeNote = note;
+      quizOpts.level = "Tất cả";
+      subView = "lobby";
+      renderApp();
+    };
+
+    const top = el("div", "card-top");
+    top.append(el("span", "card-badge", `Note ${idx + 1}`), el("div", "card-ico", note.icon || "📚"));
+    const mid = el("div");
+    mid.append(el("div", "card-title", note.title), el("div", "card-meta", `${chCount} bài/chương • ${qCount} câu hỏi`));
+    const foot = el("div", "card-foot");
+    foot.append(el("span", "tag tag-nb", "Bấm để ôn tập →"));
+
+    if (sessionUser.role === "admin") {
+      const del = el("button", "mini-btn danger", "🗑️ Xóa");
+      del.onclick = (e) => {
+        e.stopPropagation();
+        openConfirm({
+          title: "Xóa Note Quiz",
+          message: `Bạn có chắc chắn muốn xóa "${note.title}" không?`,
+          confirmText: "Xóa vĩnh viễn",
+          danger: true,
+          onConfirm: async () => {
+            if (firebaseReady && fbUser) await deleteDoc(quizNoteDoc(note.id));
+            else quizNotes = quizNotes.filter((n) => n.id !== note.id);
+            showToast("🗑️ Đã xóa Note Quiz!");
+            renderApp();
+          }
+        });
+      };
+      foot.append(del);
+    }
+
+    card.append(top, mid, foot);
+    grid.append(card);
+  });
+  app.append(grid);
+}
+
+let quizUploadDraft = { title: "", icon: "📐", fileName: "", parsing: false, parsed: null };
+
+function renderQuizUpload() {
+  app.replaceChildren();
+  window.scrollTo(0, 0);
+
+  const top = el("div", "section-bar");
+  top.append(el("h2", 0, "📄 Tải file .docx tạo Note Quiz"));
+  const back = el("button", "ghost-btn", "‹ Quay lại");
+  back.onclick = () => { subView = "home"; renderApp(); };
+  top.append(back);
+  app.append(top);
+
+  const panel = el("section", "panel");
+  const dz = el("div", "dropzone");
+  const finp = el("input");
+  finp.type = "file";
+  finp.accept = ".docx";
+  finp.style.display = "none";
+  dz.innerHTML = `<div style="font-size:2.2rem">📁</div><b>${quizUploadDraft.fileName ? escapeHtml(quizUploadDraft.fileName) : "Chọn file .docx chứa câu hỏi & đáp án"}</b><div style="font-size:0.8rem;color:var(--mute);margin-top:4px">AI tự động tách câu hỏi, ghép đáp án & định dạng LaTeX Toán/Lý/Hóa</div>`;
+  dz.onclick = () => finp.click();
+  finp.onchange = () => { if (finp.files?.[0]) handleQuizDocx(finp.files[0]); };
+  panel.append(dz, finp);
+
+  panel.append(el("label", "field-lbl", "Tên Note / Môn học"));
+  const tInp = el("input", "input-field");
+  tInp.style.marginBottom = "12px";
+  tInp.placeholder = "VD: Toán 11 – Hàm số mũ & Logarit";
+  tInp.value = quizUploadDraft.title;
+  tInp.oninput = () => { quizUploadDraft.title = tInp.value; };
+  panel.append(tInp);
+
+  if (quizUploadDraft.parsing) {
+    const ld = el("div");
+    ld.style.cssText = "display:flex;align-items:center;justify-content:center;gap:10px;padding:16px;color:var(--gold);font-weight:700";
+    ld.innerHTML = `<span class="spinner"></span> Đang dùng AI phân tích file .docx & chuyển đổi LaTeX...`;
+    panel.append(ld);
+  }
+  app.append(panel);
+
+  if (quizUploadDraft.parsed) {
+    const { chapters, questions } = quizUploadDraft.parsed;
+    const prev = el("section", "panel");
+    prev.style.borderColor = "var(--pine)";
+    prev.append(el("div", "panel-title", `✅ Đã bóc tách ${questions.length} câu hỏi (${Object.keys(chapters).length} bài/chương)`));
+    questions.slice(0, 3).forEach((q, idx) => {
+      const box = el("div", "cs-card");
+      box.style.marginBottom = "10px";
+      const qt = el("div");
+      qt.style.fontWeight = "700";
+      qt.append(`Câu ${idx + 1}: `, renderRich(q.q));
+      const qa = el("div");
+      qa.style.cssText = "font-size:0.84rem;color:var(--pine);margin-top:6px";
+      qa.append(`✓ Đáp án (${KEYS[q.a] || "A"}): `, renderRich(q.o[q.a] || ""));
+      box.append(qt, qa);
+      prev.append(box);
+    });
+    const saveBtn = el("button", "btn-pri", "💾 Lưu Note Quiz lên hệ thống");
+    saveBtn.onclick = async () => {
+      const id = "note-" + Date.now();
+      const obj = {
+        id,
+        title: quizUploadDraft.title.trim() || "Note Quiz mới",
+        icon: quizUploadDraft.icon,
+        createdAt: Date.now(),
+        chapters,
+        questions
+      };
+      if (firebaseReady && fbUser) await setDoc(quizNoteDoc(id), obj);
+      else quizNotes.push(obj);
+      quizUploadDraft = { title: "", icon: "📐", fileName: "", parsing: false, parsed: null };
+      showToast("🎉 Đã lưu Note Quiz thành công!");
+      subView = "home";
+      renderApp();
+    };
+    prev.append(saveBtn);
+    app.append(prev);
+  }
+}
+
+async function handleQuizDocx(file) {
+  quizUploadDraft.fileName = file.name;
+  if (!quizUploadDraft.title) quizUploadDraft.title = file.name.replace(/\.docx$/i, "").replace(/[_-]+/g, " ");
+  quizUploadDraft.parsing = true;
+  quizUploadDraft.parsed = null;
+  renderQuizUpload();
+
+  try {
+    const ab = await file.arrayBuffer();
+    const res = await window.mammoth.extractRawText({ arrayBuffer: ab });
+    const rawText = (res.value || "").trim();
+    if (!rawText) throw new Error("File trống hoặc không đọc được nội dung.");
+
+    const payload = {
+      contents: [{
+        parts: [{
+          text: `Trích xuất toàn bộ câu hỏi trắc nghiệm 4 lựa chọn (A, B, C, D) từ văn bản sau sang JSON chuẩn.
+Yêu cầu:
+- Nhóm theo Bài/Chương (nếu không có thì tạo key "1": "Tổng hợp").
+- Ghép đúng đáp án (a: 0=A, 1=B, 2=C, 3=D) từ đáp án ngay dưới câu hoặc bảng đáp án cuối file.
+- Chuyển mọi công thức Toán/Lý/Hóa sang LaTeX chuẩn bọc trong $...$ (inline) hoặc $$...$$ (display).
+- Mức độ (l): chọn 1 trong "Nhận biết", "Thông hiểu", "Vận dụng", "Vận dụng cao".
+- Giải thích ngắn gọn (e) bằng tiếng Việt.
+
+Văn bản:
+${rawText.slice(0, 15000)}`
+        }]
+      }],
+      generationConfig: {
+        responseMimeType: "application/json",
+        responseSchema: {
+          type: "OBJECT",
+          properties: {
+            chapters: {
+              type: "ARRAY",
+              items: { type: "OBJECT", properties: { key: { type: "STRING" }, name: { type: "STRING" } } }
+            },
+            questions: {
+              type: "ARRAY",
+              items: {
+                type: "OBJECT",
+                properties: {
+                  b: { type: "STRING" },
+                  l: { type: "STRING" },
+                  q: { type: "STRING" },
+                  o: { type: "ARRAY", items: { type: "STRING" } },
+                  a: { type: "INTEGER" },
+                  e: { type: "STRING" }
+                }
+              }
+            }
+          }
+        }
+      }
+    };
+
+    const data = await callGemini(payload);
+    const parsed = JSON.parse(data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}");
+    const chapMap = {};
+    (parsed.chapters || []).forEach((c) => { chapMap[c.key || "1"] = c.name || "Tổng hợp"; });
+    if (!Object.keys(chapMap).length) chapMap["1"] = "Tổng hợp";
+
+    const validQs = (parsed.questions || [])
+      .filter((q) => q.q && Array.isArray(q.o) && q.o.length === 4)
+      .map((q, i) => ({
+        n: i + 1,
+        b: String(q.b || Object.keys(chapMap)[0]),
+        l: LEVELS.includes(q.l) ? q.l : "Thông hiểu",
+        q: q.q,
+        o: q.o,
+        a: Math.max(0, Math.min(3, Number(q.a) || 0)),
+        e: q.e || "Xem lại kiến thức trọng tâm của bài."
+      }));
+
+    if (!validQs.length) throw new Error("Không tìm thấy câu hỏi trắc nghiệm 4 lựa chọn hợp lệ.");
+    quizUploadDraft.parsed = { chapters: chapMap, questions: validQs };
+    showToast(`✨ Đã tách thành công ${validQs.length} câu hỏi!`);
+  } catch (err) {
+    showToast("Lỗi phân tích file: " + err.message);
+  } finally {
+    quizUploadDraft.parsing = false;
+    renderQuizUpload();
+  }
+}
+
+function renderQuizLobby() {
+  if (!activeNote) { subView = "home"; renderApp(); return; }
+  app.replaceChildren();
+  window.scrollTo(0, 0);
+
+  const top = el("div", "section-bar");
+  const back = el("button", "ghost-btn", "‹ Danh sách Note");
+  back.onclick = () => { subView = "home"; renderApp(); };
+  top.append(back);
+  if (activeNote.id === DEFAULT_NOTE_1.id) {
+    const cs = el("button", "icon-btn", "📖 Sổ tay ôn nhanh");
+    cs.onclick = () => document.getElementById("cheat-modal").classList.add("open");
+    top.append(cs);
+  }
+  app.append(top);
+
+  const hero = el("section", "hero");
+  hero.innerHTML = `
+    <div class="hero-tag">${activeNote.icon || "📚"} +5 XP/câu đúng • +15 XP thưởng ≥80%</div>
+    <h1>${escapeHtml(activeNote.title)}</h1>
+    <p>Chọn phạm vi bài học và mức độ bên dưới để bắt đầu làm bài.</p>
+  `;
+  app.append(hero);
+
+  const panel = el("section", "panel");
+  panel.append(el("div", "panel-title", "⚙️ Tùy chọn luyện tập"));
+  const tgs = el("div", "toggles");
+  [["Xáo trộn thứ tự câu hỏi", "shufQ"], ["Xáo trộn đáp án A, B, C, D", "shufA"]].forEach(([lbl, k]) => {
+    const lb = el("label", "sw");
+    const cb = el("input");
+    cb.type = "checkbox";
+    cb.checked = quizOpts[k];
+    cb.onchange = () => { quizOpts[k] = cb.checked; };
+    lb.append(cb, el("span", 0, lbl));
+    tgs.append(lb);
+  });
+  panel.append(tgs);
+
+  panel.append(el("div", "panel-title", "🎯 Lọc theo mức độ"));
+  const pills = el("div", "pills");
+  LEVELS.forEach((lvl) => {
+    const p = el("button", "pill" + (quizOpts.level === lvl ? " active" : ""), lvl);
+    p.onclick = () => { quizOpts.level = lvl; renderQuizLobby(); };
+    pills.append(p);
+  });
+  panel.append(pills);
+  app.append(panel);
+
+  const filterLvl = (list) => quizOpts.level === "Tất cả" ? list : list.filter((q) => q.l === quizOpts.level);
+  const decks = el("section", "deck-list");
+  const addDeck = (title, sub, list, isAll) => {
+    const flt = filterLvl(list);
+    const btn = el("button", "deck-card" + (isAll ? " all-deck" : ""));
+    btn.disabled = !flt.length;
+    const l = el("div");
+    l.append(el("div", "card-title", title), el("div", "card-meta", sub));
+    btn.append(l, el("span", "deck-count", `${flt.length} câu`));
+    btn.onclick = () => startQuizSession(flt);
+    decks.append(btn);
+  };
+
+  const qs = activeNote.questions || [];
+  addDeck("🎅 Tất cả các bài (Tổng ôn)", "Làm toàn bộ câu hỏi trong Note này", qs, true);
+  Object.keys(activeNote.chapters || {}).forEach((k) => {
+    const subQs = qs.filter((q) => String(q.b) === String(k));
+    if (subQs.length) addDeck(activeNote.chapters[k], `Mức độ: ${quizOpts.level}`, subQs, false);
+  });
+  app.append(decks);
+}
+
+function startQuizSession(list) {
+  const base = quizOpts.shufQ ? shuffle(list) : list.slice();
+  quizState = {
+    list: base.map((q) => {
+      if (!quizOpts.shufA) return { ...q, dispO: q.o.slice(), dispA: q.a };
+      const idx = shuffle([0, 1, 2, 3]);
+      return { ...q, dispO: idx.map((i) => q.o[i]), dispA: idx.indexOf(q.a) };
+    }),
+    i: 0, score: 0, streak: 0, maxStreak: 0, wrong: [], res: [], done: false, xpEarned: 0
+  };
+  subView = "play";
+  renderApp();
+}
+
+function renderQuizPlay() {
+  const q = quizState.list[quizState.i];
+  const n = quizState.list.length;
+  quizState.done = false;
+  app.replaceChildren();
+  window.scrollTo(0, 0);
+
+  const top = el("div", "section-bar");
+  top.style.marginTop = "0";
+  const ex = el("button", "ghost-btn", "‹ Thoát");
+  ex.onclick = () => { subView = "lobby"; renderApp(); };
+  const right = el("div");
+  right.style.cssText = "display:flex;gap:6px;align-items:center";
+  right.append(el("span", "tag tag-bai", `Câu ${quizState.i + 1}/${n}`));
+  if (quizState.streak > 0) right.append(el("span", "tag tag-vd", `🔥 ${quizState.streak}`));
+  right.append(el("span", "tag tag-nb", `✓ ${quizState.score}`));
+  top.append(ex, right);
+  app.append(top);
+
+  const prog = el("div", "prog-wrap");
+  const fill = el("div", "prog-fill");
+  fill.style.width = ((quizState.i + 1) / n * 100) + "%";
+  fill.append(el("span", "prog-star", "⭐"));
+  prog.append(fill);
+  app.append(prog);
+
+  const qCard = el("section", "panel");
+  const meta = el("div");
+  meta.style.cssText = "display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px";
+  meta.append(
+    el("span", "tag tag-bai", activeNote?.chapters?.[q.b] || `Bài ${q.b}`),
+    el("span", "tag " + levelClass(q.l), q.l)
+  );
+  const qText = el("div", "q-text");
+  qText.append(renderRich(q.q));
+  qCard.append(meta, qText);
+  app.append(qCard);
+
+  const optsWrap = el("div", "opts");
+  quizState.btns = q.dispO.map((txt, j) => {
+    const b = el("button", "opt");
+    const x = el("span", "opt-x");
+    x.append(renderRich(txt));
+    b.append(el("span", "opt-k", KEYS[j]), x);
+    b.onclick = () => pickQuizOption(j);
+    optsWrap.append(b);
+    return b;
+  });
+  app.append(optsWrap);
+
+  quizState.exBox = el("div");
+  app.append(quizState.exBox);
+}
+
+function pickQuizOption(j) {
+  if (quizState.done) return;
+  quizState.done = true;
+  const q = quizState.list[quizState.i];
+  const ok = j === q.dispA;
+  if (ok) {
+    quizState.score++;
+    quizState.streak++;
+    quizState.xpEarned += 5;
+    if (quizState.streak > quizState.maxStreak) quizState.maxStreak = quizState.streak;
+  } else {
+    quizState.streak = 0;
+    quizState.wrong.push(q);
+  }
+  quizState.res.push({ b: q.b, ok });
+
+  quizState.btns.forEach((b, idx) => {
+    b.disabled = true;
+    if (idx === q.dispA) { b.classList.add("ok"); b.firstChild.textContent = "✓"; }
+    else if (idx === j) { b.classList.add("no"); b.firstChild.textContent = "✗"; }
+    else b.classList.add("dim");
+  });
+
+  const ex = el("div", "explain " + (ok ? "ok" : "no"));
+  ex.append(
+    el("strong", 0, ok ? "🎄 Chính xác! (+5 XP)" : `❄️ Chưa đúng! Đáp án là ${KEYS[q.dispA]}`),
+    renderRich(q.e)
+  );
+  quizState.exBox.append(ex);
+
+  const nx = el("div", "next-bar");
+  const inner = el("div", "next-bar-inner");
+  const bt = el("button", "btn-pri", quizState.i + 1 < quizState.list.length ? "Câu tiếp theo →" : "🎁 Xem kết quả");
+  bt.onclick = () => {
+    quizState.i++;
+    if (quizState.i < quizState.list.length) renderQuizPlay();
+    else { subView = "result"; renderApp(); }
+  };
+  inner.append(bt);
+  nx.append(inner);
+  app.append(nx);
+  ex.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function renderQuizResult() {
+  app.replaceChildren();
+  window.scrollTo(0, 0);
+
+  const n = quizState.list.length;
+  const pct = Math.round((quizState.score / n) * 100);
+  const bonus = pct >= 80 ? 15 : 0;
+  const totalXp = quizState.xpEarned + bonus;
+
+  if (!quizState.xpAwarded) {
+    quizState.xpAwarded = true;
+    if (totalXp > 0) awardXP(totalXp, "quiz");
+  }
+  if (pct >= 80) launchConfetti();
+
+  const hero = el("section", "panel");
+  hero.style.cssText = "text-align:center;border-color:var(--gold)";
+  hero.innerHTML = `
+    <div style="font-size:3rem">${pct >= 80 ? "🎅" : "⛄"}</div>
+    <div style="font-size:2.8rem;font-weight:800;color:var(--pine)">${quizState.score}/${n}</div>
+    <div class="tag tag-xp" style="margin:6px 0 10px">${pct}% chính xác • +${totalXp} XP ${bonus ? "(gồm +15 XP thưởng ≥80%)" : ""}</div>
+    <p style="margin:0;color:var(--mute)">Chuỗi đúng liên tiếp cao nhất: 🔥 ${quizState.maxStreak}</p>
+  `;
+  app.append(hero);
+
+  const acts = el("div");
+  acts.style.cssText = "display:grid;gap:10px";
+  if (quizState.wrong.length) {
+    const rw = el("button", "btn-red", `🎁 Làm lại ${quizState.wrong.length} câu sai`);
+    rw.onclick = () => startQuizSession(quizState.wrong);
+    acts.append(rw);
+  }
+  const lb = el("button", "btn-pri", "🔄 Chọn bài khác trong Note");
+  lb.onclick = () => { subView = "lobby"; renderApp(); };
+  const hm = el("button", "btn-sec", "🏠 Về danh sách Note");
+  hm.onclick = () => { subView = "home"; renderApp(); };
+  acts.append(lb, hm);
+  app.append(acts);
+}
+
+/* =========================================================
+   TAB 2: ENGLISH STUDIO (4-STEP VOCABULARY LEARNING + AI)
+   ========================================================= */
+function speakWord(text) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US";
+  u.rate = 0.92;
+  window.speechSynthesis.speak(u);
+}
+
+function renderEnglishHome() {
+  app.replaceChildren();
+  window.scrollTo(0, 0);
+
+  const hero = el("section", "hero");
+  hero.innerHTML = `
+    <div class="hero-tag">🇬🇧 English Studio • 4 bước chuẩn ghi nhớ sâu</div>
+    <h1>Học Từ Vựng Tiếng Anh &amp; AI Chấm Câu</h1>
+    <p>Lộ trình 4 bước: 🃏 Flashcard (+20 XP) → 🔗 Nối nghĩa (+35 XP) → ✍️ Điền từ (+8 XP/câu) → 📝 Đặt câu AI chấm (+25 XP/câu)!</p>
+  `;
+  app.append(hero);
+
+  if (sessionUser.role === "admin") {
+    const up = el("button", "btn-gold", "➕ Tải file .docx tạo Bộ từ vựng mới");
+    up.style.marginBottom = "16px";
+    up.onclick = () => { subView = "upload"; renderApp(); };
+    app.append(up);
+  }
+
+  const grid = el("section", "grid-2");
+  vocabDecks.forEach((deck, idx) => {
+    const card = el("div", "card-item");
+    card.onclick = () => { activeDeck = deck; subView = "roadmap"; renderApp(); };
+    const top = el("div", "card-top");
+    top.append(el("span", "card-badge", `Bộ ${idx + 1}`), el("div", "card-ico", deck.icon || "🇬🇧"));
+    const mid = el("div");
+    mid.append(el("div", "card-title", deck.title), el("div", "card-meta", `${deck.words?.length || 0} từ vựng • 4 bước học`));
+    const foot = el("div", "card-foot");
+    foot.append(el("span", "tag tag-nb", "Vào học ngay →"));
+
+    if (sessionUser.role === "admin") {
+      const del = el("button", "mini-btn danger", "🗑️ Xóa");
+      del.onclick = (e) => {
+        e.stopPropagation();
+        openConfirm({
+          title: "Xóa bộ từ vựng",
+          message: `Xóa bộ từ vựng "${deck.title}"?`,
+          confirmText: "Xóa",
+          danger: true,
+          onConfirm: async () => {
+            if (firebaseReady && fbUser) await deleteDoc(vocabDeckDoc(deck.id));
+            else vocabDecks = vocabDecks.filter((d) => d.id !== deck.id);
+            showToast("🗑️ Đã xóa bộ từ vựng!");
+            renderApp();
+          }
+        });
+      };
+      foot.append(del);
+    }
+    card.append(top, mid, foot);
+    grid.append(card);
+  });
+  app.append(grid);
+}
+
+let vocabDraft = { title: "", fileName: "", parsing: false, words: null };
+
+function renderVocabUpload() {
+  app.replaceChildren();
+  window.scrollTo(0, 0);
+
+  const top = el("div", "section-bar");
+  top.append(el("h2", 0, "📄 Tải file .docx Từ vựng Tiếng Anh"));
+  const back = el("button", "ghost-btn", "‹ Quay lại");
+  back.onclick = () => { subView = "home"; renderApp(); };
+  top.append(back);
+  app.append(top);
+
+  const panel = el("section", "panel");
+  const dz = el("div", "dropzone");
+  const finp = el("input");
+  finp.type = "file";
+  finp.accept = ".docx";
+  finp.style.display = "none";
+  dz.innerHTML = `<div style="font-size:2.2rem">📚</div><b>${vocabDraft.fileName ? escapeHtml(vocabDraft.fileName) : "Chọn file .docx chứa danh sách từ vựng & nghĩa"}</b><div style="font-size:0.8rem;color:var(--mute);margin-top:4px">AI tự bổ sung phiên âm IPA, loại từ, câu ví dụ & câu điền khuyết</div>`;
+  dz.onclick = () => finp.click();
+  finp.onchange = () => { if (finp.files?.[0]) handleVocabDocx(finp.files[0]); };
+  panel.append(dz, finp);
+
+  panel.append(el("label", "field-lbl", "Tên Bộ từ vựng"));
+  const tInp = el("input", "input-field");
+  tInp.style.marginBottom = "12px";
+  tInp.placeholder = "VD: Unit 5 – Global Warming Vocabulary";
+  tInp.value = vocabDraft.title;
+  tInp.oninput = () => { vocabDraft.title = tInp.value; };
+  panel.append(tInp);
+
+  if (vocabDraft.parsing) {
+    const ld = el("div");
+    ld.style.cssText = "display:flex;align-items:center;justify-content:center;gap:10px;padding:16px;color:var(--gold);font-weight:700";
+    ld.innerHTML = `<span class="spinner"></span> AI đang chuẩn hóa từ vựng, phiên âm IPA & câu ví dụ...`;
+    panel.append(ld);
+  }
+  app.append(panel);
+
+  if (vocabDraft.words) {
+    const prev = el("section", "panel");
+    prev.style.borderColor = "var(--pine)";
+    prev.append(el("div", "panel-title", `✅ Đã tạo ${vocabDraft.words.length} từ vựng chuẩn`));
+    vocabDraft.words.slice(0, 4).forEach((w) => {
+      const box = el("div", "cs-card");
+      box.style.marginBottom = "8px";
+      box.innerHTML = `<b>${escapeHtml(w.word)}</b> <span style="color:var(--mute)">${escapeHtml(w.ipa)} (${escapeHtml(w.pos)})</span> — <span style="color:var(--pine);font-weight:600">${escapeHtml(w.meaning)}</span>`;
+      prev.append(box);
+    });
+    const save = el("button", "btn-pri", "💾 Lưu Bộ từ vựng");
+    save.onclick = async () => {
+      const id = "vocab-" + Date.now();
+      const obj = { id, title: vocabDraft.title.trim() || "Bộ từ vựng mới", icon: "🇬🇧", createdAt: Date.now(), words: vocabDraft.words };
+      if (firebaseReady && fbUser) await setDoc(vocabDeckDoc(id), obj);
+      else vocabDecks.push(obj);
+      vocabDraft = { title: "", fileName: "", parsing: false, words: null };
+      showToast("🎉 Đã lưu Bộ từ vựng thành công!");
+      subView = "home";
+      renderApp();
+    };
+    prev.append(save);
+    app.append(prev);
+  }
+}
+
+async function handleVocabDocx(file) {
+  vocabDraft.fileName = file.name;
+  if (!vocabDraft.title) vocabDraft.title = file.name.replace(/\.docx$/i, "").replace(/[_-]+/g, " ");
+  vocabDraft.parsing = true;
+  vocabDraft.words = null;
+  renderVocabUpload();
+
+  try {
+    const ab = await file.arrayBuffer();
+    const res = await window.mammoth.extractRawText({ arrayBuffer: ab });
+    const rawText = (res.value || "").trim();
+    if (!rawText) throw new Error("Không đọc được nội dung file.");
+
+    const payload = {
+      contents: [{
+        parts: [{
+          text: `Hãy trích xuất danh sách từ vựng tiếng Anh và nghĩa tiếng Việt từ văn bản sau, bổ sung đầy đủ thông tin chuẩn hóa cho từng từ:
+- word: từ/cụm từ tiếng Anh
+- ipa: phiên âm IPA chuẩn
+- pos: loại từ (n, v, adj, adv, phr...)
+- meaning: nghĩa tiếng Việt ngắn gọn, rõ ràng
+- example: 1 câu ví dụ tiếng Anh tự nhiên dùng đúng từ đó
+- blankSentence: câu example nhưng thay từ mục tiêu bằng _____
+- blankHintVi: bản dịch tiếng Việt đầy đủ cho câu ví dụ đó
+
+Văn bản:
+${rawText.slice(0, 12000)}`
+        }]
+      }],
+      generationConfig: {
+        responseMimeType: "application/json",
+        responseSchema: {
+          type: "ARRAY",
+          items: {
+            type: "OBJECT",
+            properties: {
+              word: { type: "STRING" },
+              ipa: { type: "STRING" },
+              pos: { type: "STRING" },
+              meaning: { type: "STRING" },
+              example: { type: "STRING" },
+              blankSentence: { type: "STRING" },
+              blankHintVi: { type: "STRING" }
+            }
+          }
+        }
+      }
+    };
+
+    const data = await callGemini(payload);
+    const list = JSON.parse(data?.candidates?.[0]?.content?.parts?.[0]?.text || "[]");
+    const valid = list.filter((w) => w.word && w.meaning);
+    if (!valid.length) throw new Error("Không tìm thấy từ vựng hợp lệ trong file.");
+    vocabDraft.words = valid;
+    showToast(`✨ Đã tạo ${valid.length} thẻ từ vựng!`);
+  } catch (err) {
+    showToast("Lỗi phân tích file từ vựng: " + err.message);
+  } finally {
+    vocabDraft.parsing = false;
+    renderVocabUpload();
+  }
+}
+
+function renderEnglishRoadmap() {
+  if (!activeDeck) { subView = "home"; renderApp(); return; }
+  app.replaceChildren();
+  window.scrollTo(0, 0);
+
+  const top = el("div", "section-bar");
+  const back = el("button", "ghost-btn", "‹ Danh sách bộ từ");
+  back.onclick = () => { subView = "home"; renderApp(); };
+  top.append(back);
+  app.append(top);
+
+  const hero = el("section", "hero");
+  hero.innerHTML = `
+    <div class="hero-tag">🇬🇧 ${activeDeck.words.length} từ vựng</div>
+    <h1>${escapeHtml(activeDeck.title)}</h1>
+    <p>Hoàn thành lần lượt 4 bước từ dễ đến khó để ghi nhớ sâu và nhận tối đa XP!</p>
+  `;
+  app.append(hero);
+
+  const steps = [
+    { key: "fc", ico: "🃏", title: "Bước 1: Flashcard (Thẻ ghi nhớ)", desc: "Lật thẻ 3D, nghe phát âm 🔊 & đánh dấu Đã nhớ / Ôn lại", xp: "+20 XP", fn: startFlashcards },
+    { key: "match", ico: "🔗", title: "Bước 2: Nối nghĩa (Matching)", desc: "Nối cặp từ tiếng Anh – nghĩa tiếng Việt (mỗi màn 5 cặp)", xp: "+35 XP (+10 bonus)", fn: startMatching },
+    { key: "blank", ico: "✍️", title: "Bước 3: Điền vào câu có gợi ý dịch", desc: "Đọc câu dịch tiếng Việt và gõ đúng từ tiếng Anh còn thiếu", xp: "+8 XP/câu + 15 XP", fn: startFillBlank },
+    { key: "write", ico: "📝", title: "Bước 4: Đặt câu với từ (AI Chấm điểm)", desc: "Tự đặt câu tiếng Anh, AI chấm thang 10 & góp ý tự nhiên hơn", xp: "+20 đến +25 XP/câu", fn: startSentenceWriting }
+  ];
+
+  steps.forEach((s) => {
+    const card = el("div", "step-card");
+    card.onclick = s.fn;
+    const left = el("div", "step-left");
+    left.append(el("div", "step-num", s.ico));
+    const txt = el("div");
+    txt.append(el("div", "card-title", s.title), el("div", "card-meta", s.desc));
+    left.append(txt);
+    card.append(left, el("span", "tag tag-xp", s.xp));
+    app.append(card);
+  });
+}
+
+/* --- STEP 1: FLASHCARD --- */
+function startFlashcards() {
+  engState = { queue: activeDeck.words.slice(), total: activeDeck.words.length, doneCount: 0, flipped: false };
+  subView = "fc";
+  renderApp();
+}
+
+function renderFlashcards() {
+  app.replaceChildren();
+  window.scrollTo(0, 0);
+
+  const top = el("div", "section-bar");
+  const back = el("button", "ghost-btn", "‹ Lộ trình 4 bước");
+  back.onclick = () => { subView = "roadmap"; renderApp(); };
+  top.append(back, el("span", "tag tag-nb", `Đã thuộc: ${engState.doneCount}/${engState.total}`));
+  app.append(top);
+
+  if (!engState.queue.length) {
+    awardXP(20, "flashcard");
+    launchConfetti();
+    const done = el("section", "panel");
+    done.style.cssText = "text-align:center;border-color:var(--gold)";
+    done.innerHTML = `<div style="font-size:3rem">🎉</div><h2>Hoàn thành Bước 1: Flashcard!</h2><div class="tag tag-xp" style="margin:8px 0 16px">+20 XP đã được cộng!</div>`;
+    const nxt = el("button", "btn-pri", "🔗 Sang Bước 2: Nối nghĩa →");
+    nxt.onclick = startMatching;
+    done.append(nxt);
+    app.append(done);
+    return;
+  }
+
+  const w = engState.queue[0];
+  const scene = el("div", "fc-scene");
+  const card = el("div", "fc-card" + (engState.flipped ? " flipped" : ""));
+  card.onclick = () => { engState.flipped = !engState.flipped; card.classList.toggle("flipped", engState.flipped); };
+
+  const front = el("div", "fc-face");
+  front.innerHTML = `
+    <span class="tag tag-bai" style="margin-bottom:10px">${escapeHtml(w.pos)}</span>
+    <div class="fc-word">${escapeHtml(w.word)}</div>
+    <div class="fc-ipa">${escapeHtml(w.ipa)}</div>
+  `;
+  const spk = el("button", "icon-btn", "🔊 Nghe phát âm");
+  spk.onclick = (e) => { e.stopPropagation(); speakWord(w.word); };
+  front.append(spk, el("div", "card-meta", "Bấm vào thẻ để lật xem nghĩa"));
+  front.lastChild.style.marginTop = "14px";
+
+  const backF = el("div", "fc-face fc-back");
+  backF.innerHTML = `
+    <div class="fc-meaning">${escapeHtml(w.meaning)}</div>
+    <div class="fc-ex">"${escapeHtml(w.example)}"</div>
+  `;
+  card.append(front, backF);
+  scene.append(card);
+  app.append(scene);
+
+  const row = el("div");
+  row.style.cssText = "display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px;margin:0 auto";
+  const again = el("button", "btn-red", "🔁 Chưa thuộc (ôn lại)");
+  again.onclick = () => {
+    const cur = engState.queue.shift();
+    engState.queue.push(cur);
+    engState.flipped = false;
+    renderFlashcards();
+  };
+  const ok = el("button", "btn-pri", "✅ Đã nhớ ✓");
+  ok.onclick = () => {
+    engState.queue.shift();
+    engState.doneCount++;
+    engState.flipped = false;
+    renderFlashcards();
+  };
+  row.append(again, ok);
+  app.append(row);
+}
+
+/* --- STEP 2: MATCHING --- */
+function startMatching() {
+  const words = shuffle(activeDeck.words);
+  const rounds = [];
+  for (let i = 0; i < words.length; i += 5) rounds.push(words.slice(i, i + 5));
+  engState = { rounds, rIdx: 0, mistakes: 0, selLeft: null, matched: new Set() };
+  prepMatchRound();
+  subView = "match";
+  renderApp();
+}
+
+function prepMatchRound() {
+  const cur = engState.rounds[engState.rIdx] || [];
+  engState.left = shuffle(cur);
+  engState.right = shuffle(cur);
+  engState.selLeft = null;
+  engState.matched = new Set();
+}
+
+function renderMatching() {
+  app.replaceChildren();
+  window.scrollTo(0, 0);
+
+  const top = el("div", "section-bar");
+  const back = el("button", "ghost-btn", "‹ Lộ trình 4 bước");
+  back.onclick = () => { subView = "roadmap"; renderApp(); };
+  top.append(back, el("span", "tag tag-vd", `Màn ${engState.rIdx + 1}/${engState.rounds.length} • Lỗi: ${engState.mistakes}`));
+  app.append(top);
+
+  if (engState.rIdx >= engState.rounds.length) {
+    const bonus = engState.mistakes === 0 ? 10 : 0;
+    awardXP(35 + bonus, "matching");
+    launchConfetti();
+    const done = el("section", "panel");
+    done.style.cssText = "text-align:center;border-color:var(--gold)";
+    done.innerHTML = `<div style="font-size:3rem">🏆</div><h2>Hoàn thành Bước 2: Nối nghĩa!</h2><div class="tag tag-xp" style="margin:8px 0 16px">+${35 + bonus} XP ${bonus ? "(gồm +10 XP không lỗi nào!)" : ""}</div>`;
+    const nxt = el("button", "btn-pri", "✍️ Sang Bước 3: Điền vào câu →");
+    nxt.onclick = startFillBlank;
+    done.append(nxt);
+    app.append(done);
+    return;
+  }
+
+  const grid = el("div", "match-grid");
+  const colL = el("div", "match-col");
+  const colR = el("div", "match-col");
+
+  engState.left.forEach((w) => {
+    const b = el("button", "match-tile" + (engState.matched.has(w.word) ? " matched" : engState.selLeft === w.word ? " sel" : ""), w.word);
+    b.onclick = () => { engState.selLeft = w.word; renderMatching(); };
+    colL.append(b);
+  });
+
+  engState.right.forEach((w) => {
+    const b = el("button", "match-tile" + (engState.matched.has(w.word) ? " matched" : ""), w.meaning);
+    b.onclick = () => {
+      if (!engState.selLeft) { showToast("Hãy chọn 1 từ tiếng Anh ở cột trái trước!"); return; }
+      if (engState.selLeft === w.word) {
+        engState.matched.add(w.word);
+        engState.selLeft = null;
+        if (engState.matched.size === engState.left.length) {
+          engState.rIdx++;
+          if (engState.rIdx < engState.rounds.length) prepMatchRound();
+        }
+        renderMatching();
+      } else {
+        engState.mistakes++;
+        b.classList.add("wrong");
+        setTimeout(() => b.classList.remove("wrong"), 400);
+      }
+    };
+    colR.append(b);
+  });
+
+  grid.append(colL, colR);
+  app.append(grid);
+}
+
+/* --- STEP 3: FILL IN THE BLANK --- */
+function startFillBlank() {
+  engState = { list: shuffle(activeDeck.words), i: 0, correct: 0, checked: false, hintShown: false };
+  subView = "blank";
+  renderApp();
+}
+
+function renderFillBlank() {
+  app.replaceChildren();
+  window.scrollTo(0, 0);
+
+  const top = el("div", "section-bar");
+  const back = el("button", "ghost-btn", "‹ Lộ trình 4 bước");
+  back.onclick = () => { subView = "roadmap"; renderApp(); };
+  top.append(back, el("span", "tag tag-nb", `Câu ${Math.min(engState.i + 1, engState.list.length)}/${engState.list.length}`));
+  app.append(top);
+
+  if (engState.i >= engState.list.length) {
+    const xp = engState.correct * 8 + 15;
+    awardXP(xp, "fillblank");
+    launchConfetti();
+    const done = el("section", "panel");
+    done.style.cssText = "text-align:center;border-color:var(--gold)";
+    done.innerHTML = `<div style="font-size:3rem">✨</div><h2>Hoàn thành Bước 3: Điền từ!</h2><p>Đúng ${engState.correct}/${engState.list.length} câu</p><div class="tag tag-xp" style="margin:6px 0 16px">+${xp} XP đã được cộng!</div>`;
+    const nxt = el("button", "btn-pri", "📝 Sang Bước 4: Đặt câu (AI Chấm) →");
+    nxt.onclick = startSentenceWriting;
+    done.append(nxt);
+    app.append(done);
+    return;
+  }
+
+  const w = engState.list[engState.i];
+  const panel = el("section", "panel");
+  panel.innerHTML = `
+    <div class="panel-title">Điền từ tiếng Anh thích hợp vào chỗ trống</div>
+    <div style="font-size:1.12rem;font-weight:700;margin-bottom:10px">${escapeHtml(w.blankSentence || w.example)}</div>
+    <div style="background:var(--bg);border:1px solid var(--line);padding:10px 12px;border-radius:10px;font-size:0.9rem;color:var(--mute);margin-bottom:14px">
+      🇻🇳 <b>Gợi ý dịch:</b> ${escapeHtml(w.blankHintVi || w.meaning)} (${escapeHtml(w.pos)})
+    </div>
+  `;
+
+  const inp = el("input", "input-field");
+  inp.placeholder = "Gõ từ tiếng Anh vào đây...";
+  inp.style.marginBottom = "10px";
+  panel.append(inp);
+
+  const hintRow = el("div");
+  hintRow.style.cssText = "display:flex;gap:8px;margin-bottom:10px";
+  const hBtn = el("button", "mini-btn", `💡 Gợi ý chữ đầu (${w.word[0]}...)`);
+  hBtn.onclick = () => { inp.value = w.word.slice(0, 2); inp.focus(); };
+  hintRow.append(hBtn);
+  panel.append(hintRow);
+
+  const fbBox = el("div");
+  const checkBtn = el("button", "btn-pri", "Kiểm tra đáp án");
+  checkBtn.onclick = () => {
+    if (engState.checked) return;
+    engState.checked = true;
+    const val = inp.value.trim().toLowerCase();
+    const ok = val === w.word.trim().toLowerCase();
+    if (ok) engState.correct++;
+    inp.disabled = true;
+    checkBtn.style.display = "none";
+
+    const ex = el("div", "explain " + (ok ? "ok" : "no"));
+    ex.innerHTML = `<strong>${ok ? "🎄 Chính xác! (+8 XP)" : `❄️ Chưa đúng! Đáp án là: ${escapeHtml(w.word)}`}</strong><div>${escapeHtml(w.example)}</div>`;
+    fbBox.append(ex);
+
+    const nxt = el("button", "btn-gold", "Câu tiếp theo →");
+    nxt.style.marginTop = "12px";
+    nxt.onclick = () => { engState.i++; engState.checked = false; renderFillBlank(); };
+    fbBox.append(nxt);
+  };
+  panel.append(checkBtn, fbBox);
+  app.append(panel);
+  setTimeout(() => inp.focus(), 50);
+}
+
+/* --- STEP 4: SENTENCE WRITING (AI GRADER) --- */
+function startSentenceWriting() {
+  engState = { list: activeDeck.words.slice(), i: 0, grading: false, result: null };
+  subView = "write";
+  renderApp();
+}
+
+function renderSentenceWriting() {
+  app.replaceChildren();
+  window.scrollTo(0, 0);
+
+  const top = el("div", "section-bar");
+  const back = el("button", "ghost-btn", "‹ Lộ trình 4 bước");
+  back.onclick = () => { subView = "roadmap"; renderApp(); };
+  top.append(back, el("span", "tag tag-xp", `Từ ${Math.min(engState.i + 1, engState.list.length)}/${engState.list.length}`));
+  app.append(top);
+
+  if (engState.i >= engState.list.length) {
+    launchConfetti();
+    const done = el("section", "panel");
+    done.style.cssText = "text-align:center;border-color:var(--gold)";
+    done.innerHTML = `<div style="font-size:3rem">🎅</div><h2>Xuất sắc! Hoàn thành cả 4 bước học!</h2><p style="color:var(--mute)">Kiểm tra thứ hạng của bạn trên Bảng xếp hạng XP tháng nhé!</p>`;
+    const lb = el("button", "btn-gold", "🏆 Xem Bảng xếp hạng XP");
+    lb.onclick = () => { activeTab = "leaderboard"; subView = "home"; renderApp(); };
+    done.append(lb);
+    app.append(done);
+    return;
+  }
+
+  const w = engState.list[engState.i];
+  const panel = el("section", "panel");
+  panel.innerHTML = `
+    <div class="panel-title">Đặt 1 câu tiếng Anh có sử dụng từ sau</div>
+    <div style="font-size:1.5rem;font-weight:800;color:var(--gold)">${escapeHtml(w.word)} <span style="font-size:0.9rem;color:var(--mute)">(${escapeHtml(w.pos)})</span></div>
+    <div style="color:var(--pine);font-weight:600;margin-bottom:12px">Nghĩa: ${escapeHtml(w.meaning)}</div>
+  `;
+
+  const ta = el("textarea", "textarea-field");
+  ta.placeholder = `Ví dụ: Write a natural English sentence using "${w.word}"...`;
+  ta.style.marginBottom = "12px";
+  panel.append(ta);
+
+  if (engState.grading) {
+    const ld = el("div");
+    ld.style.cssText = "display:flex;align-items:center;justify-content:center;gap:10px;padding:12px;color:var(--gold);font-weight:700";
+    ld.innerHTML = `<span class="spinner"></span> AI đang chấm ngữ pháp & cách dùng từ...`;
+    panel.append(ld);
+  } else if (!engState.result) {
+    const btn = el("button", "btn-pri", "🤖 Chấm câu bằng AI");
+    btn.onclick = () => gradeSentenceWithAI(w, ta.value.trim());
+    panel.append(btn);
+  }
+
+  if (engState.result) {
+    const r = engState.result;
+    const pass = r.score >= 6;
+    const ex = el("div", "explain " + (pass ? "ok" : "no"));
+    ex.innerHTML = `
+      <strong>Điểm AI: ${r.score}/10 ${r.score >= 9 ? "🌟 (+25 XP)" : pass ? "✅ (+20 XP)" : "❄️ (Cần ≥6/10 để nhận XP)"}</strong>
+      <div style="margin-bottom:6px">${escapeHtml(r.feedback)}</div>
+      <div style="font-size:0.86rem;color:var(--gold)">💡 <b>Gợi ý tự nhiên hơn:</b> ${escapeHtml(r.suggestion)}</div>
+    `;
+    panel.append(ex);
+
+    const row = el("div");
+    row.style.cssText = "display:flex;gap:10px;margin-top:12px";
+    if (!pass) {
+      const retry = el("button", "btn-sec", "✏️ Viết lại câu này");
+      retry.onclick = () => { engState.result = null; renderSentenceWriting(); };
+      row.append(retry);
+    }
+    const nxt = el("button", "btn-gold", "Từ tiếp theo →");
+    nxt.onclick = () => { engState.i++; engState.result = null; renderSentenceWriting(); };
+    row.append(nxt);
+    panel.append(row);
+  }
+  app.append(panel);
+}
+
+async function gradeSentenceWithAI(w, sentence) {
+  if (sentence.length < 4) { showToast("Hãy viết một câu tiếng Anh hoàn chỉnh nhé!"); return; }
+  engState.grading = true;
+  renderSentenceWriting();
+
+  try {
+    const payload = {
+      contents: [{
+        parts: [{
+          text: `Đánh giá câu tiếng Anh sau của học sinh khi đặt câu với từ "${w.word}" (nghĩa: ${w.meaning}, loại từ: ${w.pos}).
+Câu của học sinh: "${sentence}"
+Trả về JSON gồm:
+- score: số nguyên từ 0 đến 10 (kiểm tra có dùng đúng từ mục tiêu, đúng dạng từ và đúng ngữ pháp không)
+- feedback: nhận xét ngắn gọn, thân thiện bằng tiếng Việt
+- suggestion: 1 câu tiếng Anh tự nhiên hơn (hoặc giữ nguyên nếu đã xuất sắc)`
+        }]
+      }],
+      generationConfig: {
+        responseMimeType: "application/json",
+        responseSchema: {
+          type: "OBJECT",
+          properties: {
+            score: { type: "INTEGER" },
+            feedback: { type: "STRING" },
+            suggestion: { type: "STRING" }
+          }
+        }
+      }
+    };
+    const data = await callGemini(payload);
+    const r = JSON.parse(data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}");
+    r.score = Math.max(0, Math.min(10, Number(r.score) || 0));
+    engState.result = r;
+    if (r.score >= 9) awardXP(25, "writing");
+    else if (r.score >= 6) awardXP(20, "writing");
+  } catch (err) {
+    showToast("Lỗi AI chấm câu: " + err.message);
+  } finally {
+    engState.grading = false;
+    renderSentenceWriting();
+  }
+}
+
+/* =========================================================
+   TAB 3: MONTHLY XP LEADERBOARD
+   ========================================================= */
+function getRankTitle(xp) {
+  if (xp >= 500) return "🎅 Đại sứ Noel";
+  if (xp >= 250) return "🎄 Ngôi sao thông xanh";
+  if (xp >= 100) return "⭐ Học giả mùa đông";
+  return "❄️ Tân binh";
+}
+
+function renderLeaderboard() {
+  app.replaceChildren();
+  window.scrollTo(0, 0);
+
+  const months = Array.from(new Set([getCurrentMonthKey(), ...monthlyXpDocs.map((d) => d.month)])).sort().reverse();
+  const top = el("div", "section-bar");
+  top.append(el("h2", 0, "🏆 Bảng Xếp Hạng XP Tháng"));
+  const sel = el("select", "select-field");
+  sel.style.width = "auto";
+  months.forEach((m) => {
+    const opt = el("option", 0, "Tháng " + m);
+    opt.value = m;
+    if (m === selectedMonth) opt.selected = true;
+    sel.append(opt);
+  });
+  sel.onchange = () => { selectedMonth = sel.value; renderLeaderboard(); };
+  top.append(sel);
+  app.append(top);
+
+  const list = monthlyXpDocs
+    .filter((d) => d.month === selectedMonth)
+    .sort((a, b) => (b.total || 0) - (a.total || 0));
+
+  if (!list.length) {
+    const empty = el("section", "panel");
+    empty.style.textAlign = "center";
+    empty.innerHTML = `<div style="font-size:2.4rem">🎄</div><p>Chưa có ai ghi điểm XP trong tháng ${selectedMonth}. Hãy làm Quiz hoặc học Tiếng Anh để lên Top 1 nhé!</p>`;
+    app.append(empty);
+    return;
+  }
+
+  // Top 3 Podium
+  const pod = el("section", "podium");
+  const order = [1, 0, 2]; // 2nd, 1st, 3rd
+  const medals = ["🥇", "🥈", "🥉"];
+  const cls = ["pod-1", "pod-2", "pod-3"];
+  order.forEach((idx) => {
+    const u = list[idx];
+    const col = el("div", "pod-col " + cls[idx]);
+    if (u) {
+      col.innerHTML = `<div class="pod-medal">${medals[idx]}</div><div class="pod-name">${escapeHtml(u.displayName || u.username)}</div><div class="pod-xp">${u.total} XP</div>`;
+    } else {
+      col.innerHTML = `<div class="pod-medal">${medals[idx]}</div><div class="pod-name" style="color:var(--mute)">---</div><div class="pod-xp">0 XP</div>`;
+    }
+    pod.append(col);
+  });
+  app.append(pod);
+
+  // Full ranked list
+  list.forEach((u, idx) => {
+    const isMe = u.username === sessionUser.username;
+    const row = el("div", "lb-row" + (isMe ? " me" : ""));
+    row.append(el("div", "lb-rank", `#${idx + 1}`));
+    const info = el("div", "lb-info");
+    info.innerHTML = `
+      <div class="lb-name">${escapeHtml(u.displayName || u.username)} ${isMe ? '<span class="tag tag-nb">Bạn</span>' : ''} <span class="tag tag-bai">${getRankTitle(u.total || 0)}</span></div>
+      <div class="lb-sub">Quiz: ${u.quiz || 0} • Flashcard: ${u.flashcard || 0} • Nối: ${u.matching || 0} • Điền: ${u.fillblank || 0} • Đặt câu: ${u.writing || 0}</div>
+    `;
+    row.append(info, el("div", "lb-xp", `${u.total || 0} XP`));
+    app.append(row);
+  });
+}
+
+/* =========================================================
+   TAB 4: ACCOUNT MANAGEMENT (ADMIN ONLY)
+   ========================================================= */
+function renderAccountsAdmin() {
+  app.replaceChildren();
+  window.scrollTo(0, 0);
+
+  const formPanel = el("section", "panel");
+  formPanel.style.borderColor = "var(--gold)";
+  formPanel.append(el("div", "panel-title", "➕ Tạo tài khoản Khách mới"));
+
+  const f = el("form");
+  f.onsubmit = async (e) => {
+    e.preventDefault();
+    const u = uInp.value.trim();
+    const p = pInp.value.trim();
+    const dn = dnInp.value.trim() || u;
+    if (!u || !p) { showToast("Vui lòng nhập Tên tài khoản và Mật khẩu!"); return; }
+    if (u === ADMIN_USER || accountsList.some((a) => a.username === u)) {
+      showToast("Tên tài khoản này đã tồn tại!");
+      return;
+    }
+    const acc = { username: u, password: p, displayName: dn, role: "guest", createdAt: Date.now() };
+    if (firebaseReady && fbUser) await setDoc(accountDoc(u), acc);
+    else accountsList.push(acc);
+    uInp.value = ""; pInp.value = ""; dnInp.value = "";
+    showToast(`✅ Đã tạo tài khoản "${u}" thành công!`);
+    renderAccountsAdmin();
+  };
+
+  const g = el("div", "grid-2");
+  const uInp = el("input", "input-field"); uInp.placeholder = "Tên tài khoản (VD: minhanh01)";
+  const pInp = el("input", "input-field"); pInp.placeholder = "Mật khẩu";
+  g.append(uInp, pInp);
+  const dnInp = el("input", "input-field"); dnInp.placeholder = "Tên hiển thị / Biệt danh (không bắt buộc)"; dnInp.style.margin = "10px 0 12px";
+  const btn = el("button", "btn-pri", "➕ Tạo tài khoản Khách");
+  btn.type = "submit";
+  f.append(g, dnInp, btn);
+  formPanel.append(f);
+  app.append(formPanel);
+
+  const guests = accountsList.filter((a) => a.role !== "admin");
+  app.append(el("div", "section-bar").appendChild(el("h2", 0, `👥 Danh sách tài khoản Khách (${guests.length})`)).parentNode);
+
+  if (!guests.length) {
+    const empty = el("div", "panel");
+    empty.style.textAlign = "center";
+    empty.append(el("p", 0, "Chưa có tài khoản Khách nào. Hãy tạo tài khoản ở khung trên!"));
+    app.append(empty);
+    return;
+  }
+
+  guests.forEach((acc) => {
+    const row = el("div", "lb-row");
+    row.style.flexWrap = "wrap";
+    const info = el("div", "lb-info");
+    const xp = getUserMonthXP(acc.username);
+    const pwSpan = el("span", 0, "••••••");
+    pwSpan.style.fontFamily = "'JetBrains Mono', monospace";
+
+    info.innerHTML = `<div class="lb-name">${escapeHtml(acc.displayName)} <span class="tag tag-bai">@${escapeHtml(acc.username)}</span> <span class="tag tag-xp">${xp} XP</span></div>`;
+    const sub = el("div", "lb-sub");
+    sub.append("Mật khẩu: ", pwSpan);
+    info.append(sub);
+
+    const acts = el("div");
+    acts.style.cssText = "display:flex;gap:6px;flex-wrap:wrap";
+    const eye = el("button", "mini-btn", "👁️ Xem");
+    eye.onclick = () => {
+      const shown = pwSpan.textContent === acc.password;
+      pwSpan.textContent = shown ? "••••••" : acc.password;
+      eye.textContent = shown ? "👁️ Xem" : "🙈 Ẩn";
+    };
+    const cp = el("button", "mini-btn", "📋 Copy");
+    cp.onclick = () => copyText(`Tài khoản: ${acc.username}\nMật khẩu: ${acc.password}`);
+    const del = el("button", "mini-btn danger", "🗑️ Xóa");
+    del.onclick = () => {
+      openConfirm({
+        title: "Xóa tài khoản Khách",
+        message: `Xóa tài khoản "${acc.username}"? Người này sẽ không thể đăng nhập được nữa.`,
+        confirmText: "Xóa tài khoản",
+        danger: true,
+        onConfirm: async () => {
+          if (firebaseReady && fbUser) await deleteDoc(accountDoc(acc.username));
+          else accountsList = accountsList.filter((a) => a.username !== acc.username);
+          showToast("🗑️ Đã xóa tài khoản!");
+          renderAccountsAdmin();
+        }
+      });
+    };
+    acts.append(eye, cp, del);
+    row.append(info, acts);
+    app.append(row);
+  });
+}
+
+/* =========================================================
+   MODALS, SNOW & CONFETTI
+   ========================================================= */
+const cheatModal = document.getElementById("cheat-modal");
+document.getElementById("close-cheat").onclick = () => cheatModal.classList.remove("open");
+cheatModal.onclick = (e) => { if (e.target === cheatModal) cheatModal.classList.remove("open"); };
+
+const snowCanvas = document.getElementById("snow-canvas");
+const sctx = snowCanvas.getContext("2d");
+let flakes = [];
+function resizeSnow() {
+  snowCanvas.width = window.innerWidth;
+  snowCanvas.height = window.innerHeight;
+  flakes = Array.from({ length: Math.min(60, Math.floor(window.innerWidth / 18)) }, () => ({
+    x: Math.random() * snowCanvas.width,
+    y: Math.random() * snowCanvas.height,
+    r: Math.random() * 2.2 + 1,
+    vy: Math.random() * 0.8 + 0.3,
+    vx: Math.random() * 0.4 - 0.2,
+    a: Math.random() * 0.5 + 0.25
+  }));
+}
+function drawSnow() {
+  sctx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+  if (snowEnabled) {
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    sctx.fillStyle = isDark ? "#ffffff" : "#94a3b8";
+    for (const f of flakes) {
+      sctx.globalAlpha = isDark ? f.a : f.a * 0.6;
+      sctx.beginPath();
+      sctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      sctx.fill();
+      f.y += f.vy;
+      f.x += f.vx + Math.sin(f.y * 0.012) * 0.2;
+      if (f.y > snowCanvas.height + 5) { f.y = -5; f.x = Math.random() * snowCanvas.width; }
+      if (f.x > snowCanvas.width + 5) f.x = -5;
+      if (f.x < -5) f.x = snowCanvas.width + 5;
+    }
+  }
+  requestAnimationFrame(drawSnow);
+}
+window.addEventListener("resize", resizeSnow);
+resizeSnow();
+requestAnimationFrame(drawSnow);
+
+const confCanvas = document.getElementById("confetti-canvas");
+const cctx = confCanvas.getContext("2d");
+let confAnim = null;
+function launchConfetti() {
+  confCanvas.width = window.innerWidth;
+  confCanvas.height = window.innerHeight;
+  const colors = ["#d63649", "#f4c55c", "#34d399", "#ffffff", "#fbbf24"];
+  const parts = Array.from({ length: 80 }, () => ({
+    x: Math.random() * confCanvas.width,
+    y: -20 - Math.random() * 120,
+    w: Math.random() * 8 + 5,
+    h: Math.random() * 5 + 4,
+    vy: Math.random() * 3 + 2.2,
+    vx: Math.random() * 2.4 - 1.2,
+    rot: Math.random() * 360,
+    vrot: Math.random() * 8 - 4,
+    col: colors[Math.floor(Math.random() * colors.length)]
+  }));
+  if (confAnim) cancelAnimationFrame(confAnim);
+  function step() {
+    cctx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+    let alive = 0;
+    for (const p of parts) {
+      if (p.y < confCanvas.height + 20) {
+        alive++;
+        p.x += p.vx; p.y += p.vy; p.rot += p.vrot;
+        cctx.save();
+        cctx.translate(p.x, p.y);
+        cctx.rotate((p.rot * Math.PI) / 180);
+        cctx.fillStyle = p.col;
+        cctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        cctx.restore();
+      }
+    }
+    if (alive > 0) confAnim = requestAnimationFrame(step);
+    else cctx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+  }
+  step();
+}
+
+window.onload = () => { initFirebase(); };
+</script>
+</body>
+</html>
